@@ -1,6 +1,9 @@
 name: Residential Egress Hunter
 
 on:
+  push:
+    branches:
+      - feature/residential-egress-hunter
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
@@ -15,6 +18,8 @@ concurrency:
 jobs:
   hunt:
     runs-on: ubuntu-latest
+    env:
+      CM_JIEDIAN_SOURCE_URL: ${{ secrets.CM_JIEDIAN_SOURCE_URL }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -42,9 +47,11 @@ jobs:
           python -m py_compile scripts/residential_hunter.py
           python -m unittest discover -s tests -v
       - name: Detect actual egress
-        env:
-          CM_JIEDIAN_SOURCE_URL: ${{ secrets.CM_JIEDIAN_SOURCE_URL }}
+        if: env.CM_JIEDIAN_SOURCE_URL != ''
         run: python scripts/residential_hunter.py
+      - name: Wait for source configuration
+        if: env.CM_JIEDIAN_SOURCE_URL == ''
+        run: echo "未配置 CM_JIEDIAN_SOURCE_URL；跳过真实节点检测。代码检查与单元测试仍会运行。"
       - name: Save private proxy credentials as Actions Artifact
         if: always()
         uses: actions/upload-artifact@v4

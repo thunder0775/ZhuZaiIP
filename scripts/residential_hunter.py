@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """逐条连接 CM-JieDian 的 VLESS/XHTTP 节点，读取真实出口并判断住宅属性。"""
 from __future__ import annotations
-import base64, csv, json, os, re, shutil, socket, subprocess, sys, tempfile, time
+import base64, csv, json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time
 import urllib.parse, urllib.request
 from pathlib import Path
 
@@ -56,6 +56,26 @@ def parse_vless_xhttp(line: str) -> dict | None:
         "fp": q.get("fp", ["chrome"])[0], "pbk": q.get("pbk", [""])[0],
         "sid": q.get("sid", [""])[0], "flow": q.get("flow", [""])[0],
         "name": urllib.parse.unquote(p.fragment),
+    }
+
+
+
+def parse_sstp(line: str) -> dict | None:
+    line = line.strip()
+    if not line.lower().startswith("sstp://"):
+        return None
+    p = urllib.parse.urlsplit(line)
+    if not p.hostname or not p.username or p.password is None:
+        return None
+    try:
+        port = p.port or 443
+    except ValueError:
+        return None
+    return {
+        "uri": line, "address": p.hostname, "port": port,
+        "username": urllib.parse.unquote(p.username),
+        "password": urllib.parse.unquote(p.password),
+        "name": urllib.parse.unquote(p.fragment), "protocol": "sstp",
     }
 
 
@@ -143,7 +163,7 @@ def check_node(node: dict, index: int) -> dict:
                 raise RuntimeError("未取得真实出口 IP")
             details = inspect_exit(exit_ip)
             return {
-                "node_name": node["name"], "node_address": node["address"], "node_port": node["port"],
+                "protocol": "vless-xhttp", "node_name": node["name"], "node_address": node["address"], "node_port": node["port"],
                 "exit_ip": exit_ip, "classification": details["classification"],
                 "country": details.get("country", ""), "country_code": details.get("countryCode", ""),
                 "isp": details.get("isp", ""), "org": details.get("org", ""), "asn": details.get("as", ""),
@@ -159,25 +179,100 @@ def check_node(node: dict, index: int) -> dict:
                 proc.wait(timeout=2)
 
 
+
+def check_sstp(node: dict) -> dict:
+    # SSTP 在独立 PPP 接口中建立隧道，只绑定探测请求，不把 Runner 的默认路由永久改掉。
+    command = [
+        "sudo", "sstpc", "--log-level", "0", "--log-stderr",
+        "--user", node["username"], "--password", node["password"],
+        f'{node["address"]}:{node["port"]}',
+        "noauth", "require-mschap-v2", "refuse-eap", "usepeerdns",
+    ]
+    proc = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                            start_new_session=True)
+    try:
+        deadline = time.time() + 25
+        while time.time() < deadline:
+            if proc.poll() is not None:
+                raise RuntimeError("SSTP/PPP 连接进程提前退出")
+            link = subprocess.run(["ip", "link", "show", "ppp0"], capture_output=True, text=True)
+            if link.returncode == 0:
+                break
+            time.sleep(0.5)
+        else:
+            raise RuntimeError("SSTP 隧道未建立 PPP 接口")
+        result = None
+        for _ in range(3):
+            probe = subprocess.run(
+                ["curl", "--interface", "ppp0", "--max-time", "18", "-fsS",
+                 "https://api.ipify.org?format=json"],
+                capture_output=True, text=True,
+            )
+            if probe.returncode == 0:
+                try:
+                    result = json.loads(probe.stdout)
+                    break
+                except json.JSONDecodeError:
+                    pass
+            time.sleep(1)
+        exit_ip = str((result or {}).get("ip", "")).strip()
+        if not exit_ip:
+            raise RuntimeError("SSTP 隧道未取得真实出口 IP")
+        details = inspect_exit(exit_ip)
+        return {
+            "protocol": "sstp", "node_name": node["name"], "node_address": node["address"],
+            "node_port": node["port"], "exit_ip": exit_ip,
+            "classification": details["classification"], "country": details.get("country", ""),
+            "country_code": details.get("countryCode", ""), "isp": details.get("isp", ""),
+            "org": details.get("org", ""), "asn": details.get("as", ""),
+            "hosting": details.get("hosting"), "proxy": details.get("proxy"),
+            "mobile": details.get("mobile"), "uri": node["uri"], "error": "",
+        }
+    finally:
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+        except (ProcessLookupError, PermissionError):
+            proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                proc.kill()
+            proc.wait(timeout=2)
+
+
+
 def write_reports(rows: list[dict], unsupported: int, errors: int) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    private = ROOT / "data" / "private"
+    private.mkdir(parents=True, exist_ok=True)
     residential = [r for r in rows if r["classification"] == "疑似住宅"]
     (OUT / "住宅IP列表.txt").write_text(
-        "# 真实出口 IP；不是可直接连接的代理入口 IP:端口。\n" +
+        "# 真实出口 IP；不是自定义优选入口 IP:端口。\n" +
         "".join(f'{r["exit_ip"]}\n' for r in residential), encoding="utf-8-sig")
-    (OUT / "住宅出口节点列表.txt").write_text(
-        "# 对应 CM-JieDian VLESS/XHTTP 节点原始链接；不可当作自定义优选 IP。\n" +
-        "".join(f'{r["uri"]}\n' for r in residential), encoding="utf-8-sig")
-    fields = ["node_name", "node_address", "node_port", "exit_ip", "classification", "country",
-              "country_code", "isp", "org", "asn", "hosting", "proxy", "mobile", "error"]
+    # 上游代理 URI 含账号/密码或 UUID，只放入 Actions Artifact，不提交到公开仓库。
+    upstreams = [r["uri"] for r in residential if r["protocol"] == "sstp"]
+    (private / "住宅代理上游列表.txt").write_text(
+        "# SSTP 上游 URI；包含凭据，请勿公开。可用于 CM-JieDian 支持 SSTP 的 proxyip/反代入口。\n" +
+        "".join(u + "\n" for u in upstreams), encoding="utf-8-sig")
+    private_nodes = [r["uri"] for r in residential]
+    (private / "住宅出口节点原始链接.txt").write_text(
+        "# 原始节点链接含凭据/UUID，请勿公开。\n" + "".join(u + "\n" for u in private_nodes),
+        encoding="utf-8-sig")
+    fields = ["protocol", "node_name", "node_address", "node_port", "exit_ip", "classification",
+              "country", "country_code", "isp", "org", "asn", "hosting", "proxy", "mobile", "error"]
     with (OUT / "住宅IP检测报告.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
     meta = {"source": "CM-JieDian subscription URL", "tested": len(rows),
-            "suspected_residential": len(residential), "unsupported": unsupported, "errors": errors,
+            "suspected_residential": len(residential), "sstp_proxyip_ready": len(upstreams),
+            "unsupported": unsupported, "errors": errors,
             "note": "疑似住宅是第三方 IP 数据库启发式判断，不等于住宅确证。"}
     (OUT / "检测统计.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 
 
 def main() -> int:
@@ -192,27 +287,32 @@ def main() -> int:
         return 1
     nodes, unsupported = [], 0
     for line in (x.strip() for x in text.splitlines() if x.strip()):
-        node = parse_vless_xhttp(line)
+        node = parse_vless_xhttp(line) or parse_sstp(line)
         if node:
+            if node.get("protocol") != "sstp":
+                node["protocol"] = "vless-xhttp"
             nodes.append(node)
         elif "://" in line:
             unsupported += 1
     if not nodes:
-        print(f"[错误] 没有可检测的 VLESS/XHTTP 节点；不支持协议行：{unsupported}", flush=True)
+        print(f"[错误] 没有可检测的 VLESS/XHTTP 或 SSTP 节点；不支持协议行：{unsupported}", flush=True)
         return 1
     rows, errors = [], 0
     for i, node in enumerate(nodes, 1):
-        print(f"[检测 {i}/{len(nodes)}] {node['address']}:{node['port']}", flush=True)
+        print(f"[检测 {i}/{len(nodes)}] {node['protocol']} {node['address']}:{node['port']}", flush=True)
         try:
-            row = check_node(node, i)
+            row = check_sstp(node) if node["protocol"] == "sstp" else check_node(node, i)
         except Exception as exc:
             errors += 1
-            row = {"node_name": node["name"], "node_address": node["address"], "node_port": node["port"],
-                   "exit_ip": "", "classification": "检测失败", "country": "", "country_code": "",
-                   "isp": "", "org": "", "asn": "", "hosting": "", "proxy": "", "mobile": "",
+            row = {"protocol": node["protocol"], "node_name": node["name"],
+                   "node_address": node["address"], "node_port": node["port"], "exit_ip": "",
+                   "classification": "检测失败", "country": "", "country_code": "", "isp": "",
+                   "org": "", "asn": "", "hosting": "", "proxy": "", "mobile": "",
                    "uri": node["uri"], "error": str(exc)}
         rows.append(row)
         print(f"  {row['exit_ip'] or '无出口'} / {row['classification']}", flush=True)
+        # ip-api 免费接口限速；串行间隔，避免触发 429。
+        time.sleep(1.5)
     write_reports(rows, unsupported, errors)
     print(f"[完成] 检测 {len(nodes)}，疑似住宅 {sum(r['classification']=='疑似住宅' for r in rows)}，不支持 {unsupported}，失败 {errors}", flush=True)
     return 0

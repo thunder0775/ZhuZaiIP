@@ -15,6 +15,7 @@
 
 - 支持 VLESS + XHTTP + TLS。
 - 支持 VLESS + XHTTP + REALITY（需要链接包含 `pbk`）。
+- 支持 SSTP 上游（Linux Runner 使用 sstp-client/PPP 建立真实隧道）。
 - 其他传输协议暂时跳过，并在统计中记录数量。
 - 不会把节点服务器地址误当作真实出口 IP。
 - 不会仅凭域名、主机名或国家地区判断住宅属性。
@@ -25,7 +26,7 @@ CM-JieDian 的普通“自定义优选 IP”用于替换 Cloudflare 连接入口
 
 当前 `住宅IP列表.txt` 输出的是**被测节点实际访问公网时显示的出口 IP**，不是代理服务监听地址，不能直接把这些出口 IP 当作 `IP:端口` 填入自定义优选。
 
-如果目标是让 CM-JieDian 的最终流量固定经住宅网络出站，还需要在 CM-JieDian 侧配置可用的上游代理协议/链式代理。当前代码验证的是 VLESS/XHTTP 节点的出口属性；不会伪造一个并不存在的住宅代理监听端口，也不会把 XHTTP 节点误称为可直接填写的 `proxyip` 上游。
+如果检测对象是 SSTP，检测成功后会把对应的 `sstp://账号:密码@主机:端口` 写入私有 Actions Artifact，可作为 CM-JieDian 支持的 SSTP `proxyip` 上游。VLESS/XHTTP 节点只验证它们当前配置下的真实出口，不能直接当作 `proxyip` 上游。
 
 ## 配置 GitHub Actions
 
@@ -37,17 +38,17 @@ CM-JieDian 的普通“自定义优选 IP”用于替换 Cloudflare 连接入口
 
 请使用自己的订阅地址，不要把带有 UUID/访问凭据的链接写进公开仓库文件。
 
-添加 Secret 后，在 Actions → Residential Egress Hunter → Run workflow 手动运行。默认每 6 小时运行一次。
+添加 Secret 后，在 Actions → Residential Egress Hunter → Run workflow 手动运行。默认每 6 小时运行一次。运行结果中的 SSTP 上游凭据只保存在需要登录仓库才能访问的 Actions Artifact，不提交到公开仓库。
 
 ## 输出文件
 
-位于 `data/exports/`：
+公开报告位于 `data/exports/`；带账号/密码或 UUID 的原始链接只作为私有 Actions Artifact 保存 7 天：
 
 | 文件 | 内容 |
 |---|---|
 | `住宅IP列表.txt` | 实际出口 IP（不是代理入口地址） |
-| `住宅出口节点列表.txt` | 对应的 VLESS/XHTTP 节点原始链接 |
-| `住宅IP检测报告.csv` | 出口 IP、国家、ISP、ASN、hosting/proxy/mobile 及错误信息 |
+| 私有 Artifact 中的 `住宅代理上游列表.txt` | 已验证 SSTP 代理 URI，可作为 CM-JieDian SSTP 上游 |
+| `住宅IP检测报告.csv` | 出口 IP、国家、ISP、ASN、hosting/proxy/mobile 及错误信息（不含账号/UUID） |
 | `检测统计.json` | 检测数量、不支持协议数量、失败数量 |
 
 ## 住宅属性判定说明

@@ -25,6 +25,12 @@ class HunterTests(unittest.TestCase):
         self.assertIsNone(hunter.parse_vless_xhttp("vless://uuid@example.com:443?security=tls&type=ws"))
         self.assertIsNone(hunter.parse_vless_xhttp("sstp://vpn:vpn@example.com:443"))
 
+    def test_parse_sstp_proxy_uri(self):
+        node = hunter.parse_sstp("sstp://vpn:secret@example.net:443#home")
+        self.assertEqual(node["username"], "vpn")
+        self.assertEqual(node["password"], "secret")
+        self.assertEqual(node["protocol"], "sstp")
+
     def test_reality_requires_public_key(self):
         node = hunter.parse_vless_xhttp("vless://uuid@example.com:443?security=reality&type=xhttp")
         with self.assertRaises(ValueError):

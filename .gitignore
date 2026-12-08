@@ -3,4 +3,4 @@ __pycache__/
 .venv/
 venv/
 .env
-data/exports/
+data/private/

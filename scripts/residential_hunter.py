@@ -53,20 +53,89 @@ def fetch_sources():
   print(f"  {n} 条",flush=True)
  return nodes[:MAX_NODES] if MAX_NODES else nodes
 
+def _flatten_fields(value, out=None):
+ if out is None: out={}
+ if isinstance(value,dict):
+  for k,v in value.items():
+   key=re.sub(r"[^a-z0-9]","",str(k).lower())
+   if isinstance(v,(str,int,float,bool)) and key:
+    out[key]=v
+   elif isinstance(v,(dict,list)):
+    _flatten_fields(v,out)
+ elif isinstance(value,list):
+  for item in value: _flatten_fields(item,out)
+ return out
+
+def _first(fields,*keys):
+ for key in keys:
+  value=fields.get(re.sub(r"[^a-z0-9]","",key.lower()))
+  if value not in (None,"",[],{}): return value
+ return ""
+
+def _get_json(url):
+ req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 ZhuZaiIP/3.1","Accept":"application/json"})
+ with urllib.request.urlopen(req,timeout=TIMEOUT) as r:
+  return json.loads(r.read(512*1024).decode("utf-8","replace"))
+
 def inspect_exit(ip):
  with _lock:
   if ip in _cache: return _cache[ip]
- req=urllib.request.Request("https://ipwho.is/"+urllib.parse.quote(ip,safe=""),headers={"User-Agent":"ZhuZaiIP/3.0"})
- with urllib.request.urlopen(req,timeout=TIMEOUT) as r: d=json.loads(r.read(65536))
- if d.get("success") is not True or d.get("ip")!=ip: raise RuntimeError("出口 IP 属性查询失败")
- c=d.get("connection") or {}; sec=d.get("security") or {}
- isp=str(c.get("isp") or ""); org=str(c.get("org") or ""); network=" ".join((isp,org,str(c.get("asn") or "")))
- hosting=sec.get("hosting") is True; proxy=any(sec.get(k) is True for k in ("proxy","vpn","tor","anonymous"))
- if hosting or proxy or DC.search(network): label="机房/代理"
- elif HOME.search(network): label="疑似住宅"
- elif re.search(r"mobile|cellular|wireless|4g|5g",network,re.I): label="移动网络"
+ # Net.Coffee 的公开查询接口：地理/ASN/ISP 与风险/网络类型分开查询。
+ geo={}; risk={}; coffee_error=""
+ try:
+  with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+   fg=pool.submit(_get_json,"https://ip.net.coffee/api/geoip/"+urllib.parse.quote(ip,safe=""))
+   fr=pool.submit(_get_json,"https://ip.net.coffee/api/iprisk/"+urllib.parse.quote(ip,safe=""))
+   geo=fg.result(); risk=fr.result()
+ except Exception as e:
+  coffee_error=str(e)[:180]
+ gf=_flatten_fields(geo); rf=_flatten_fields(risk)
+ # API 字段兼容多种命名；原始响应保留在结果中，便于后续核对字段变化。
+ country=str(_first(gf,"country","countryName") or "")
+ country_code=str(_first(gf,"countryCode","country_code","countryIso") or "").upper()
+ isp=str(_first(gf,"isp","provider","carrier","asName") or "")
+ org=str(_first(gf,"org","organization","company","companyName") or "")
+ asn=str(_first(gf,"asn","asNumber","asnNumber") or "")
+ if asn and not str(asn).upper().startswith("AS"): asn="AS"+str(asn)
+ ip_type=str(_first(rf,"type","ipType","networkType","connectionType","classification","category") or _first(gf,"type","ipType","networkType") or "")
+ trust=_first(rf,"trustScore","trust_score","score")
+ hosting_value=_first(rf,"hosting","isHosting","datacenter","isDatacenter")
+ proxy_value=_first(rf,"proxy","isProxy","vpn","isVpn","tor","isTor")
+ haystack=" ".join(str(x) for x in (ip_type,isp,org))
+ is_isp=bool(re.search(r"(^|[^a-z])isp([^a-z]|$)",ip_type,re.I) or re.search(r"(^|[^a-z])isp([^a-z]|$)",haystack,re.I))
+ is_residential=bool(re.search(r"residential|home|家庭|家宽",ip_type,re.I))
+ is_hosting=bool(re.search(r"hosting|datacenter|data.?center|机房|云服务",ip_type,re.I)) or hosting_value is True
+ is_proxy=proxy_value is True or str(proxy_value).lower()=="true"
+ if not coffee_error and (is_hosting or is_proxy): label="机房/代理"
+ elif not coffee_error and is_isp: label="ISP"
+ elif not coffee_error and is_residential: label="住宅"
+ elif coffee_error: label="Net.Coffee查询失败"
  else: label="待确认"
- result={"classification":label,"country":d.get("country",""),"country_code":d.get("country_code",""),"isp":isp,"org":org,"asn":str(c.get("asn") or ""),"hosting":hosting,"proxy":proxy}
+ # 其他数据库作为交叉验证与故障回退，不覆盖 Net.Coffee 的原始判断。
+ fallback={}
+ try:
+  d=_get_json("https://ipwho.is/"+urllib.parse.quote(ip,safe=""))
+  if d.get("success") is True and d.get("ip")==ip:
+   con=d.get("connection") or {}; sec=d.get("security") or {}
+   fallback={"country":d.get("country",""),"country_code":d.get("country_code",""),
+    "isp":con.get("isp",""),"org":con.get("org",""),"asn":str(con.get("asn") or ""),
+    "hosting":sec.get("hosting") is True,
+    "proxy":any(sec.get(k) is True for k in ("proxy","vpn","tor","anonymous"))}
+ except Exception:
+  pass
+ if not country: country=str(fallback.get("country") or "")
+ if not country_code: country_code=str(fallback.get("country_code") or "").upper()
+ if not isp: isp=str(fallback.get("isp") or "")
+ if not org: org=str(fallback.get("org") or "")
+ if not asn and fallback.get("asn"): asn="AS"+str(fallback["asn"]).removeprefix("AS")
+ if label=="Net.Coffee查询失败":
+  if fallback.get("hosting") or fallback.get("proxy"): label="机房/代理(回退)"
+  else: label="待确认(Net.Coffee失败)"
+ result={"classification":label,"country":country,"country_code":country_code,
+  "isp":isp,"org":org,"asn":asn,"hosting":is_hosting or fallback.get("hosting",False),
+  "proxy":is_proxy or fallback.get("proxy",False),"netcoffee_type":ip_type,
+  "netcoffee_isp":is_isp,"netcoffee_trust_score":trust,"netcoffee_error":coffee_error,
+  "netcoffee_geo":geo,"netcoffee_iprisk":risk}
  with _lock: _cache[ip]=result
  return result
 

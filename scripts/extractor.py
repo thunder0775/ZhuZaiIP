@@ -68,7 +68,7 @@ def parse_csv(text):
     headers=next(reader,[]); indexes={norm(h):i for i,h in enumerate(headers)}
     def col(*names): return next((indexes[n.lower()] for n in names if n.lower() in indexes),None)
     cols={"host":col("hostname"),"ip":col("ip"),"score":col("score"),"ping":col("ping"),"speed":col("speed"),
-          "country":col("countrylong"),"code":col("countryshort"),"sessions":col("numvpn_sessions"," numvpn_sessions"),
+          "country":col("countrylong"),"code":col("countryshort"),"sessions":col("numvpnsessions","numvpn_sessions"),
           "operator":col("operator"),"config":col("openvpn_configdata_base64")}
     if cols["host"] is None or cols["ip"] is None: raise ValueError("CSV 缺少 HostName 或 IP 字段")
     def value(row,key):

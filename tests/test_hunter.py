@@ -46,6 +46,26 @@ class ProxyPoolTests(unittest.TestCase):
         node = hunter.parse_uri("sstp://vpn:secret@example.net:443")
         self.assertEqual((node["username"], node["password"]), ("vpn", "secret"))
 
+    def test_grok_export_format(self):
+        rows = [{
+            "protocol": "http", "proxy_port": 8080, "country_code": "US",
+            "_uri": "http://103.188.173.111:8080",
+        }, {
+            "protocol": "https", "proxy_port": 443, "country_code": "JP",
+            "_uri": "https://137.175.22.45:443",
+        }, {
+            "protocol": "sstp", "proxy_port": 1674, "country_code": "JP",
+            "_uri": "sstp://vpn:vpn@vpn781255925.opengw.net:1674",
+        }, {
+            "protocol": "socks5", "proxy_port": 4145, "country_code": "US",
+            "_uri": "socks5://142.54.239.1:4145",
+        }]
+        lines = hunter.format_grok_lines(rows)
+        self.assertEqual(lines[0], "172.64.229.19:443#hp-8080-美-Grok专用$http://103.188.173.111:8080")
+        self.assertEqual(lines[1], "172.64.229.19:443#xh-443-日-Grok专用$https://137.175.22.45:443")
+        self.assertEqual(lines[2], "172.64.229.19:443#SP-1674-日-Grok专用$sstp://vpn:vpn@vpn781255925.opengw.net:1674")
+        self.assertEqual(lines[3], "172.64.229.19:443#S5-4145-美-Grok专用$socks5://142.54.239.1:4145")
+
     def test_pool_sources_are_chain_proxy_sources(self):
         self.assertEqual(set(hunter.SOURCES), {"socks5", "http", "https", "sstp"})
         self.assertTrue(hunter.SOURCES["sstp"].endswith("/vpngate"))

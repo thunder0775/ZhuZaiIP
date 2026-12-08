@@ -1,0 +1,11 @@
+{
+  "tool": "HomeIPHunter-节点提取器",
+  "version": "1.1.0",
+  "source": "https-official",
+  "exported_at_utc": "2026-12-08T14:31:01Z",
+  "total": 88,
+  "suspected_residential": 85,
+  "tcp": 77,
+  "udp": 11,
+  "note": "主机名规则仅为启发式分类；OpenVPN TCP/UDP 不能直接当作 VLESS 节点。"
+}

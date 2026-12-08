@@ -223,9 +223,9 @@ def format_grok_lines(residential):
 
 def write_reports(rows,total):
  OUT.mkdir(parents=True,exist_ok=True); PRIVATE.mkdir(parents=True,exist_ok=True)
- residential=[r for r in rows if r["classification"]=="疑似住宅" and r["exit_ip"]]
+ residential=[r for r in rows if r["classification"] in ("疑似住宅","ISP","住宅") and r["exit_ip"]]
  failed=[r for r in rows if r["classification"]=="检测失败"]
- fields=["protocol","proxy_host","proxy_port","exit_ip","classification","country","country_code","isp","org","asn","hosting","proxy_flag","error"]
+ fields=["protocol","proxy_host","proxy_port","exit_ip","classification","country","country_code","isp","org","asn","hosting","proxy_flag","netcoffee_type","netcoffee_isp","netcoffee_trust_score","netcoffee_error","error"]
  with (OUT/"住宅代理检测报告.csv").open("w",newline="",encoding="utf-8-sig") as f:
   w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows({k:r.get(k,"") for k in fields} for r in rows)
  (OUT/"住宅IP列表.txt").write_text("".join(r["exit_ip"]+"\n" for r in residential),encoding="utf-8-sig")
@@ -233,8 +233,27 @@ def write_reports(rows,total):
  # 含认证信息的 URI 仅保存到私有 Actions Artifact。
  (PRIVATE/"住宅代理上游.txt").write_text("".join(r["_uri"]+"\n" for r in residential),encoding="utf-8-sig")
  (PRIVATE/"Grok专用.txt").write_text("".join(x+"\n" for x in format_grok_lines(residential)),encoding="utf-8-sig")
- stats={"source":"CM-JieDian chain-proxy public pools","source_urls":SOURCES,"total_candidates":total,"tested":len(rows),"suspected_residential":len(residential),"failed":len(failed),"other_or_unconfirmed":len(rows)-len(residential)-len(failed),"note":"疑似住宅依据真实出口与 ISP/hosting/proxy 数据库判断，不构成住宅确证。"}
- (OUT/"检测统计.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ # 以每轮唯一出口 IP 计数，避免同一出口被多条代理重复放大；跨轮累计保留 ASN/企业出现频次。
+ history_path=OUT/"isp_asn_history.json"
+ try: history=json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {"asns":{},"companies":{}}
+ except Exception: history={"asns":{},"companies":{}}
+ seen_ips=set()
+ for row in rows:
+  ip=row.get("exit_ip")
+  if not ip or ip in seen_ips or not row.get("netcoffee_isp"): continue
+  seen_ips.add(ip)
+  asn=str(row.get("asn") or "UNKNOWN"); company=str(row.get("org") or row.get("isp") or "UNKNOWN")
+  for bucket,key,name in ((history.setdefault("asns",{}),asn,"asn"),(history.setdefault("companies",{}),company,"company")):
+   item=bucket.setdefault(key,{"count":0,"isp_count":0,"last_seen":""})
+   item["count"]+=1; item["isp_count"]+=1; item["last_seen"]=time.strftime("%Y-%m-%d")
+   item["isp"]=str(row.get("isp") or ""); item["org"]=str(row.get("org") or "")
+ history["updated_at"]=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
+ history_path.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ asn_rank=sorted([{"asn":k,**v} for k,v in history["asns"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
+ company_rank=sorted([{"company":k,**v} for k,v in history["companies"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
+ (OUT/"ISP优先级统计.json").write_text(json.dumps({"asns":asn_rank,"companies":company_rank},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ stats={"source":"CM-JieDian chain-proxy public pools","source_urls":SOURCES,"total_candidates":total,"tested":len(rows),"isp_confirmed_exits":len({r["exit_ip"] for r in rows if r.get("netcoffee_isp") and r.get("exit_ip")}),"residential_or_isp_candidates":len(residential),"failed":len(failed),"other_or_unconfirmed":len(rows)-len(residential)-len(failed),"netcoffee_failures":sum(bool(r.get("netcoffee_error")) for r in rows),"note":"Net.Coffee ISP 标记作为独立类别；ISP/住宅仍需排除 hosting/proxy。历史优先级按跨轮唯一出口 IP 的 ISP 命中次数统计。"}
+ (OUT/"检测统计.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
 
 def main():
  try: nodes=fetch_sources()

@@ -137,7 +137,7 @@ def inspect_exit(ip: str) -> dict:
     network_text = " ".join((isp, org, asn))
     hosting = security.get("hosting") is True
     proxy = any(security.get(k) is True for k in ("proxy", "vpn", "tor", "anonymous"))
-    mobile = bool(re.search(r"\\b(mobile|cellular|4g|5g|wireless)\\b", network_text, re.I))
+    mobile = bool(re.search(r"\b(mobile|cellular|4g|5g|wireless)\b", network_text, re.I))
     if hosting or proxy or DC_WORDS.search(network_text):
         label = "机房/代理"
     elif mobile:

@@ -248,7 +248,7 @@ def write_reports(rows,total):
    item["count"]+=1; item["isp_count"]+=1; item["last_seen"]=time.strftime("%Y-%m-%d")
    item["isp"]=str(row.get("isp") or ""); item["org"]=str(row.get("org") or "")
  history["updated_at"]=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
- history_path.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ history_path.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  asn_rank=sorted([{"asn":k,**v} for k,v in history["asns"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
  company_rank=sorted([{"company":k,**v} for k,v in history["companies"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
  (OUT/"ISP优先级统计.json").write_text(json.dumps({"asns":asn_rank,"companies":company_rank},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
@@ -268,6 +268,6 @@ def main():
  # ppp0 为固定接口名，SSTP 逐条串行，防止隧道互相覆盖。
  for i,n in enumerate(sstp,1):
   r=check(n); rows.append(r); print(f'[SSTP {i}/{len(sstp)}] {n["host"]}:{n["port"]} -> {r["exit_ip"] or "失败"} / {r["classification"]}',flush=True)
- write_reports(rows,len(nodes)); print(f'[完成] 候选 {len(nodes)}，检测 {len(rows)}，疑似住宅 {sum(r["classification"]=="疑似住宅" for r in rows)}',flush=True); return 0
+ write_reports(rows,len(nodes)); print(f'[完成] 候选 {len(nodes)}，检测 {len(rows)}，疑似住宅 {sum(r["classification"] in ("疑似住宅","ISP","住宅") for r in rows)}',flush=True); return 0
 
 if __name__=="__main__": sys.exit(main())

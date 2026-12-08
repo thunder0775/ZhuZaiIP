@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "exports"
 XRAY = os.getenv("XRAY_BIN") or shutil.which("xray") or "xray"
-PROBE = "https://ip-api.com/json/"
+PROBE = "https://ipwho.is/"
 DC_WORDS = re.compile(r"\b(amazon|aws|google cloud|microsoft|azure|digitalocean|linode|vultr|ovh|hetzner|oracle cloud|cloudflare|hosting|datacenter|data center|colo|server)\b", re.I)
 
 
@@ -122,21 +122,33 @@ def request_through_socks(url: str, port: int, timeout: int = 18) -> dict:
 
 
 def inspect_exit(ip: str) -> dict:
-    url = PROBE + urllib.parse.quote(ip, safe="") + "?fields=status,message,query,country,countryCode,regionName,city,isp,org,as,hosting,proxy,mobile"\n    req = urllib.request.Request(url, headers={"User-Agent": "ZhuZaiIP/2.0"})
+    # HTTPS 查询指定出口 IP；不查询 GitHub Runner 自身的出口。
+    url = PROBE + urllib.parse.quote(ip, safe="")
+    req = urllib.request.Request(url, headers={"User-Agent": "ZhuZaiIP/2.0"})
     with urllib.request.urlopen(req, timeout=15) as response:
-        data = json.loads(response.read(65536).decode("utf-8"))
-    if data.get("status") != "success" or data.get("query") != ip:
+        raw = json.loads(response.read(65536).decode("utf-8"))
+    if raw.get("success") is not True or raw.get("ip") != ip:
         raise RuntimeError("出口 IP 属性查询失败")
-    text = " ".join(str(data.get(k) or "") for k in ("isp", "org", "as"))
-    hosting, proxy, mobile = data.get("hosting") is True, data.get("proxy") is True, data.get("mobile") is True
-    if hosting or proxy or DC_WORDS.search(text):
+    connection = raw.get("connection") or {}
+    security = raw.get("security") or {}
+    isp = str(connection.get("isp") or "")
+    org = str(connection.get("org") or "")
+    asn = str(connection.get("asn") or "")
+    network_text = " ".join((isp, org, asn))
+    hosting = security.get("hosting") is True
+    proxy = any(security.get(k) is True for k in ("proxy", "vpn", "tor", "anonymous"))
+    mobile = bool(re.search(r"\\b(mobile|cellular|4g|5g|wireless)\\b", network_text, re.I))
+    if hosting or proxy or DC_WORDS.search(network_text):
         label = "机房/代理"
     elif mobile:
         label = "移动网络"
     else:
-        label = "疑似住宅"  # 第三方数据库不能证明住宅属性，不标记为确证
-    data["classification"] = label
-    return data
+        label = "疑似住宅"  # 数据库只能作启发式判断，不能证明家庭宽带属性
+    return {
+        "classification": label, "country": raw.get("country", ""),
+        "countryCode": raw.get("country_code", ""), "isp": isp, "org": org,
+        "as": asn, "hosting": hosting, "proxy": proxy, "mobile": mobile,
+    }
 
 
 def check_node(node: dict, index: int) -> dict:

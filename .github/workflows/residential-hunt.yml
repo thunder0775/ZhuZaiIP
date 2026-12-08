@@ -3,7 +3,7 @@ name: Residential Egress Hunter
 on:
   push:
     branches:
-      - feature/residential-egress-hunter
+      - main
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
@@ -18,9 +18,10 @@ concurrency:
 jobs:
   hunt:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     env:
-      CM_JIEDIAN_SOURCE_URL: ${{ secrets.CM_JIEDIAN_SOURCE_URL }}
-    timeout-minutes: 45
+      PROXY_WORKERS: "16"
+      PROXY_TIMEOUT: "12"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,45 +31,31 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y unzip sstp-client ppp curl iproute2
+          sudo apt-get install -y sstp-client ppp curl iproute2
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Install Xray-core
-        run: |
-          set -euo pipefail
-          VERSION=$(curl -fsSL https://api.github.com/repos/XTLS/Xray-core/releases/latest | python -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')
-          curl -fsSL "https://github.com/XTLS/Xray-core/releases/download/$VERSION/Xray-linux-64.zip" -o /tmp/xray.zip
-          mkdir -p "$RUNNER_TEMP/xray"
-          unzip -oq /tmp/xray.zip -d "$RUNNER_TEMP/xray"
-          chmod +x "$RUNNER_TEMP/xray/xray"
-          echo "$RUNNER_TEMP/xray" >> "$GITHUB_PATH"
       - name: Syntax check and tests
         run: |
           python -m py_compile scripts/residential_hunter.py
           python -m unittest discover -s tests -v
-      - name: Detect actual egress
-        if: env.CM_JIEDIAN_SOURCE_URL != ''
+      - name: Detect real proxy egress
         run: python scripts/residential_hunter.py
-      - name: Wait for source configuration
-        if: env.CM_JIEDIAN_SOURCE_URL == ''
-        run: echo "未配置 CM_JIEDIAN_SOURCE_URL；跳过真实节点检测。代码检查与单元测试仍会运行。"
-      - name: Save private proxy credentials as Actions Artifact
+      - name: Save upstream URIs privately
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: residential-private-proxy-list
+          name: residential-proxy-upstreams
           path: data/private/
           if-no-files-found: ignore
           retention-days: 7
-
-      - name: Commit reports
+      - name: Commit credential-free reports
         if: success()
         run: |
           if [[ -n "$(git status --porcelain data/exports)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/exports
-            git commit -m "chore: update residential egress report"
+            git commit -m "chore: update residential proxy egress report"
             git push
           else
             echo "报告没有变化，跳过提交"

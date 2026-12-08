@@ -16,6 +16,11 @@ SOURCES={
  "https":"https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/https.json",
  "sstp":"https://sub.cmliussss.net/vpngate",
 }
+# 左侧为节点使用的优选入口，不是代理池服务器地址。
+# 可通过 GitHub Actions 变量 PREFERRED_IPS 覆盖，多个地址用逗号分隔。
+DEFAULT_PREFERRED_IPS = ["172.64.229.19:443"]
+PROTOCOL_TAG = {"socks5": "S5", "http": "hp", "https": "xh", "sstp": "SP"}
+COUNTRY_INITIAL = {"US":"美","JP":"日","SG":"新","DE":"德","FR":"法","GB":"英","UK":"英","CA":"加","AU":"澳","KR":"韩","CN":"中","HK":"港","TW":"台","NL":"荷","CH":"瑞","SE":"瑞","NO":"挪","FI":"芬","IT":"意","ES":"西","PL":"波","RU":"俄","IN":"印","BR":"巴","MX":"墨","ID":"印","MY":"马","TH":"泰","VN":"越","PH":"菲","TR":"土","IE":"爱","BE":"比","AT":"奥","UA":"乌","RO":"罗","CZ":"捷","DK":"丹","NZ":"新","AE":"阿","IL":"以","ZA":"南","AR":"阿","CL":"智","PT":"葡"}
 DC=re.compile(r"amazon|\baws\b|google cloud|microsoft|azure|digitalocean|linode|vultr|ovh|hetzner|oracle cloud|cloudflare|hosting|datacenter|data center|colo|server|contabo|leaseweb|akamai connected cloud",re.I)
 HOME=re.compile(r"comcast|cox communications|charter|spectrum|verizon|at&t|t-mobile|rogers|bell canada|telus|shaw|vodafone|british telecommunications|\bbt group\b|deutsche telekom|orange s\.a|telefonica|ntt|kddi|softbank|kt corporation|sk broadband|lg u\+|chunghwa|singtel|globe telecom|pldt|telstra|optus|jio|airtel|centurylink",re.I)
 _cache={}; _lock=threading.Lock()
@@ -107,6 +112,46 @@ def check(node):
  except Exception as e: row["error"]=str(e)[:200]
  return row
 
+def preferred_ips():
+ raw=os.getenv("PREFERRED_IPS","").strip()
+ if raw:
+  values=re.split(r"[,;\\s]+",raw)
+ else:
+  path=ROOT/"data"/"preferred_ips.txt"
+  values=path.read_text(encoding="utf-8-sig").splitlines() if path.exists() else DEFAULT_PREFERRED_IPS
+ result=[]
+ for value in values:
+  value=value.strip()
+  if not value or value.startswith("#"): continue
+  try:
+   parsed=urllib.parse.urlsplit("//"+value)
+   if not parsed.hostname or not parsed.port: continue
+   ipaddress.ip_address(parsed.hostname)
+   if not 1<=parsed.port<=65535: continue
+  except Exception: continue
+  if value not in result: result.append(value)
+ return result
+
+def country_initial(row):
+ code=str(row.get("country_code") or "").upper()
+ if code in COUNTRY_INITIAL: return COUNTRY_INITIAL[code]
+ country=str(row.get("country") or "").strip()
+ return country[0] if country else "未知"
+
+def format_grok_lines(residential):
+ entries=[]
+ fronts=preferred_ips()
+ for row in residential:
+  tag=PROTOCOL_TAG.get(row.get("protocol"),"")
+  if not tag: continue
+  port=str(row.get("proxy_port") or "")
+  country=country_initial(row)
+  uri=str(row.get("_uri") or "").strip()
+  if not port or not uri: continue
+  for front in fronts:
+   entries.append(f"{front}#{tag}-{port}-{country}-Grok专用$"+uri)
+ return entries
+
 def write_reports(rows,total):
  OUT.mkdir(parents=True,exist_ok=True); PRIVATE.mkdir(parents=True,exist_ok=True)
  residential=[r for r in rows if r["classification"]=="疑似住宅" and r["exit_ip"]]
@@ -118,6 +163,7 @@ def write_reports(rows,total):
  (OUT/"失败节点.txt").write_text("".join(f'{r["protocol"]}://{r["proxy_host"]}:{r["proxy_port"]} | {r["error"]}\n' for r in failed),encoding="utf-8-sig")
  # 含认证信息的 URI 仅保存到私有 Actions Artifact。
  (PRIVATE/"住宅代理上游.txt").write_text("".join(r["_uri"]+"\n" for r in residential),encoding="utf-8-sig")
+ (PRIVATE/"Grok专用.txt").write_text("".join(x+"\n" for x in format_grok_lines(residential)),encoding="utf-8-sig")
  stats={"source":"CM-JieDian chain-proxy public pools","source_urls":SOURCES,"total_candidates":total,"tested":len(rows),"suspected_residential":len(residential),"failed":len(failed),"other_or_unconfirmed":len(rows)-len(residential)-len(failed),"note":"疑似住宅依据真实出口与 ISP/hosting/proxy 数据库判断，不构成住宅确证。"}
  (OUT/"检测统计.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 

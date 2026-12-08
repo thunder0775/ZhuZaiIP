@@ -1,0 +1,15 @@
+{
+  "source": "CM-JieDian chain-proxy public pools",
+  "source_urls": {
+    "socks5": "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/socks5.json",
+    "http": "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/http.json",
+    "https": "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/https.json",
+    "sstp": "https://sub.cmliussss.net/vpngate"
+  },
+  "total_candidates": 2092,
+  "tested": 2092,
+  "suspected_residential": 2,
+  "failed": 1959,
+  "other_or_unconfirmed": 131,
+  "note": "疑似住宅依据真实出口与 ISP/hosting/proxy 数据库判断，不构成住宅确证。"
+}

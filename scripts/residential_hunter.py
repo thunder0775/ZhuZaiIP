@@ -115,7 +115,7 @@ def check(node):
 def preferred_ips():
  raw=os.getenv("PREFERRED_IPS","").strip()
  if raw:
-  values=re.split(r"[,;\\s]+",raw)
+  values=re.split(r"[,;\s]+",raw)
  else:
   path=ROOT/"data"/"preferred_ips.txt"
   values=path.read_text(encoding="utf-8-sig").splitlines() if path.exists() else DEFAULT_PREFERRED_IPS

@@ -1,0 +1,59 @@
+name: Residential Egress Hunter
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: residential-egress-hunter
+  cancel-in-progress: false
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Install Xray-core
+        run: |
+          set -euo pipefail
+          VERSION=$(curl -fsSL https://api.github.com/repos/XTLS/Xray-core/releases/latest | python -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')
+          curl -fsSL "https://github.com/XTLS/Xray-core/releases/download/$VERSION/Xray-linux-64.zip" -o /tmp/xray.zip
+          mkdir -p "$RUNNER_TEMP/xray"
+          unzip -oq /tmp/xray.zip -d "$RUNNER_TEMP/xray"
+          chmod +x "$RUNNER_TEMP/xray/xray"
+          echo "$RUNNER_TEMP/xray" >> "$GITHUB_PATH"
+      - name: Syntax check and tests
+        run: |
+          python -m py_compile scripts/residential_hunter.py
+          python -m unittest discover -s tests -v
+      - name: Detect actual egress
+        env:
+          CM_JIEDIAN_SOURCE_URL: ${{ secrets.CM_JIEDIAN_SOURCE_URL }}
+        run: python scripts/residential_hunter.py
+      - name: Commit reports
+        if: success()
+        run: |
+          if [[ -n "$(git status --porcelain data/exports)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/exports
+            git commit -m "chore: update residential egress report"
+            git push
+          else
+            echo "报告没有变化，跳过提交"
+          fi

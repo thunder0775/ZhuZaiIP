@@ -97,7 +97,7 @@ def inspect_exit(ip):
  org=str(_first(gf,"org","organization","company","companyName") or "")
  asn=str(_first(gf,"asn","asNumber","asnNumber") or "")
  if asn and not str(asn).upper().startswith("AS"): asn="AS"+str(asn)
- ip_type=str(_first(rf,"type","ipType","networkType","connectionType","classification","category") or _first(gf,"type","ipType","networkType") or "")
+ ip_type=str(_first(rf,"type","ipType","ipCategory","ipClass","networkType","connectionType","usageType","asnType","asType","ispType","classification","category") or _first(gf,"type","ipType","ipCategory","ipClass","networkType","usageType","asnType","asType","ispType") or "")
  trust=_first(rf,"trustScore","trust_score","score")
  hosting_value=_first(rf,"hosting","isHosting","datacenter","isDatacenter")
  proxy_value=_first(rf,"proxy","isProxy","vpn","isVpn","tor","isTor")

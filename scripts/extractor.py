@@ -19,7 +19,7 @@ MAX_BYTES=8*1024*1024
 def log(message): print(message,flush=True)
 
 def http_get(url):
-    req=urllib.request.Request(url,headers={"User-Agent":f"Mozilla/5.0 (compatible; {APP_NAME}/{VERSION})","Accept":"text/csv,text/plain,application/json,*/*"})
+    req=urllib.request.Request(url,headers={"User-Agent":f"Mozilla/5.0 (compatible; HomeIPHunter-Extractor/{VERSION})","Accept":"text/csv,text/plain,application/json,*/*"})
     with urllib.request.urlopen(req,timeout=TIMEOUT) as response:
         if response.status!=200: raise RuntimeError(f"HTTP 状态码：{response.status}")
         data=response.read(MAX_BYTES+1)

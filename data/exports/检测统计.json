@@ -8,8 +8,10 @@
   },
   "total_candidates": 2092,
   "tested": 2092,
-  "suspected_residential": 3,
-  "failed": 1935,
-  "other_or_unconfirmed": 154,
-  "note": "疑似住宅依据真实出口与 ISP/hosting/proxy 数据库判断，不构成住宅确证。"
-}
+  "isp_confirmed_exits": 0,
+  "residential_or_isp_candidates": 0,
+  "failed": 1934,
+  "other_or_unconfirmed": 158,
+  "netcoffee_failures": 7,
+  "note": "Net.Coffee ISP 标记作为独立类别；ISP/住宅仍需排除 hosting/proxy。历史优先级按跨轮唯一出口 IP 的 ISP 命中次数统计。"
+}\n

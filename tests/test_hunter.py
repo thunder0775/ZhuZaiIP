@@ -66,6 +66,23 @@ class ProxyPoolTests(unittest.TestCase):
         self.assertEqual(lines[2], "172.64.229.19:443#SP-1674-日-Grok专用$sstp://vpn:vpn@vpn781255925.opengw.net:1674")
         self.assertEqual(lines[3], "172.64.229.19:443#S5-4145-美-Grok专用$socks5://142.54.239.1:4145")
 
+    def test_netcoffee_nested_fields_are_normalized(self):
+        payload = {
+            "data": {
+                "ip": "8.8.8.8",
+                "asn": "AS15169",
+                "isp": "Google LLC",
+                "company": "Google",
+                "ipType": "ISP",
+                "trustScore": 96,
+            }
+        }
+        fields = hunter._flatten_fields(payload)
+        self.assertEqual(fields["asn"], "AS15169")
+        self.assertEqual(fields["isp"], "Google LLC")
+        self.assertEqual(fields["iptype"], "ISP")
+        self.assertEqual(fields["trustscore"], 96)
+
     def test_pool_sources_are_chain_proxy_sources(self):
         self.assertEqual(set(hunter.SOURCES), {"socks5", "http", "https", "sstp"})
         self.assertTrue(hunter.SOURCES["sstp"].endswith("/vpngate"))

@@ -8,8 +8,8 @@
   },
   "total_candidates": 2092,
   "tested": 2092,
-  "suspected_residential": 2,
-  "failed": 1959,
-  "other_or_unconfirmed": 131,
+  "suspected_residential": 3,
+  "failed": 1935,
+  "other_or_unconfirmed": 154,
   "note": "疑似住宅依据真实出口与 ISP/hosting/proxy 数据库判断，不构成住宅确证。"
 }

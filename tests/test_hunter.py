@@ -165,14 +165,20 @@ class ProxyPoolTests(unittest.TestCase):
             ["https://84.17.47.150:9002", "https://1.2.3.4:443"],
         )
 
+    def test_sample_values_spreads_large_upstream(self):
+        values = [f"socks5://10.0.0.{i}:1080" for i in range(10)]
+        self.assertEqual(
+            hunter.sample_values(values, 3),
+            [values[0], values[3], values[6]],
+        )
+
     def test_pool_sources_are_chain_proxy_sources(self):
-        self.assertEqual(set(hunter.SOURCES), {"socks5", "https", "sstp"})
+        self.assertEqual(set(hunter.SOURCES), {"socks5", "sstp"})
         self.assertNotIn("http", hunter.SOURCES)
         self.assertEqual(hunter.SOURCES["sstp"], hunter.CM_SSTP_SOURCE)
         self.assertIn("proxifly", hunter.UPSTREAM_SOURCES["socks5"][0])
-        self.assertIn("hookzof", hunter.UPSTREAM_SOURCES["socks5"][1])
-        self.assertIn("hideip.me", hunter.UPSTREAM_SOURCES["https"][0])
-        self.assertIn("proxifly", hunter.UPSTREAM_SOURCES["https"][1])
+        self.assertNotIn("hookzof", str(hunter.UPSTREAM_SOURCES))
+        self.assertNotIn("https", hunter.UPSTREAM_SOURCES)
         self.assertEqual(hunter.UPSTREAM_SOURCES["sstp"], [hunter.SSTP_FALLBACK_SOURCE])
         self.assertNotIn("CM_JIEDIAN_SOURCE_URL", str(hunter.SOURCES))
 
@@ -182,12 +188,8 @@ class ProxyPoolTests(unittest.TestCase):
         """
         bodies = {
             hunter.SOURCES["socks5"]: json.dumps([{"proxy": "socks5://1.1.1.1:1080"}]),
-            hunter.SOURCES["https"]: json.dumps([{"proxy": "https://4.4.4.4:443"}]),
             hunter.SOURCES["sstp"]: "sstp://vpn:vpn@cm.example:443\n",
             hunter.UPSTREAM_SOURCES["socks5"][0]: "2.2.2.2:1080\n",
-            hunter.UPSTREAM_SOURCES["socks5"][1]: "3.3.3.3:1080\n",
-            hunter.UPSTREAM_SOURCES["https"][0]: "5.5.5.5:443:The Netherlands\n",
-            hunter.UPSTREAM_SOURCES["https"][1]: "https://6.6.6.6:443\n",
             hunter.SSTP_FALLBACK_SOURCE: sample,
         }
 
@@ -197,15 +199,34 @@ class ProxyPoolTests(unittest.TestCase):
         by_protocol = {}
         for node in nodes:
             by_protocol.setdefault(node["protocol"], []).append(node["host"])
-        self.assertEqual(by_protocol["socks5"], ["1.1.1.1", "2.2.2.2", "3.3.3.3"])
-        self.assertEqual(by_protocol["https"], ["4.4.4.4", "5.5.5.5", "6.6.6.6"])
+        self.assertEqual(by_protocol["socks5"], ["1.1.1.1", "2.2.2.2"])
         self.assertEqual(by_protocol["sstp"], ["cm.example", "public-vpn-153.opengw.net"])
         self.assertEqual(stats["source_counts"][hunter.UPSTREAM_SOURCES["socks5"][0]], 1)
-        self.assertEqual(stats["source_counts"][hunter.UPSTREAM_SOURCES["https"][0]], 1)
         self.assertEqual(stats["source_raw_counts"][hunter.UPSTREAM_SOURCES["socks5"][0]], 1)
-        self.assertEqual(stats["source_raw_counts"][hunter.UPSTREAM_SOURCES["https"][0]], 1)
         self.assertEqual(stats["sstp_fallback_count"], 1)
         self.assertFalse(stats["sstp_fallback_used"])
+
+    def test_fetch_sources_applies_upstream_limit(self):
+        upstream = hunter.UPSTREAM_SOURCES["socks5"][0]
+        sample = "".join(f"10.0.0.{i}:1080\n" for i in range(6))
+
+        def fake_fetch(url):
+            if url == hunter.SOURCES["socks5"]:
+                return "[]"
+            if url == upstream:
+                return sample
+            return ""
+
+        with mock.patch.object(hunter, "UPSTREAM_LIMIT", 2), mock.patch.object(
+            hunter, "fetch", side_effect=fake_fetch
+        ):
+            nodes, stats = hunter.fetch_sources()
+        self.assertEqual(
+            [node["host"] for node in nodes if node["protocol"] == "socks5"],
+            ["10.0.0.0", "10.0.0.3"],
+        )
+        self.assertEqual(stats["source_raw_counts"][upstream], 6)
+        self.assertEqual(stats["source_counts"][upstream], 2)
 
     def test_parse_vpngate_sstp_list(self):
         html = """

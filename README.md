@@ -3,14 +3,13 @@
 直接读取 CM-JieDian 后台「添加链式代理节点 → CM代理池」所用公开代理源，逐条建立真实代理连接，检测实际出口 IP 并筛选疑似家庭宽带上游。
 
 ## 数据源
-- SOCKS5：主源 `https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/socks5.json`；高概率上游 `proxifly/free-proxy-list`、`hookzof/socks5_list`。
-- HTTPS：主源 `https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/https.json`；高概率上游 `zloi-user/hideip.me`、`proxifly/free-proxy-list`。
+- SOCKS5：主源 `https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/socks5.json`；上游 `proxifly/free-proxy-list`，默认均匀抽样 `2000` 条，避免全量扫描 `6136` 条。
 - SSTP：主源 `https://sub.cmliussss.net/vpngate`；同时读取 VPN Gate 官方列表页 `https://www.vpngate.net/en/`，解析其中带端口的 SSTP 主机名。
 
-HTTP 源已移除。不再读取普通订阅，不需要 `CM_JIEDIAN_SOURCE_URL`，不把 VLESS/XHTTP 节点误当作代理上游。
+HTTP 和 HTTPS 源已移除。上一轮实测中 HTTPS 三个源合计 1353 条只产出 1 个可用出口、0 个住宅节点，继续扫描只会增加耗时；Hookzof 与 Proxifly 内容重复，也一并移除。不再读取普通订阅，不需要 `CM_JIEDIAN_SOURCE_URL`，不把 VLESS/XHTTP 节点误当作代理上游。
 
 ## 检测与输出
-1. 获取以上代理池并解析 SOCKS5、HTTPS、SSTP；各来源分别记录原始条数与去重后新增条数，SSTP 主源为空时官方列表仍会作为补充源参与，并在 `检测统计.json` 记录来源计数、回退状态与来源错误。
+1. 获取以上代理池并解析 SOCKS5、SSTP；各来源分别记录原始条数与去重后新增条数，SSTP 主源为空时官方列表仍会作为补充源参与，并在 `检测统计.json` 记录来源计数、回退状态与来源错误。
 2. 每条代理实际连接公网出口探针；依次尝试多个 HTTPS 回显服务，不关闭 TLS 证书验证。
 3. 对每个唯一出口 IP 查询新版 Net.Coffee API：`https://ipnet.coffee/api/v1/ip/{IP}?locale=zh`。按官方 JSON 字段读取 `type`、`registry.native`、`registry.operator.asn/name`、`flags`、`data_complete` 和纯净度分数。官方响应没有独立 `operator_type` 字段：仅当 `type=residential` 且 `registry.operator` 含 ASN/名称时，程序将运营商类型归一为 ISP。
 4. 家庭住宅IP必须满足：`type=residential`、`registry.operator` 含 ASN/运营商名称（归一为 ISP）、`registry.native=true`、`data_complete=true` 且 `missing=[]`，同时没有 datacenter、proxy、VPN、Tor 或 mobile 标记。未满足的记录不混入住宅输出。
@@ -44,7 +43,7 @@ CM-JieDian 后台的 `CHAIN_SSTP_LIST_URL` 仍写死为 `https://sub.cmliussss.n
 
 ## 运行
 无需本地电脑常驻。GitHub Actions 手动运行，并每 6 小时自动检测。
-可选变量：`PROXY_WORKERS` 默认 16（Actions 工作流设为 32）；`PROXY_TIMEOUT` 默认 12 秒；`MAX_NODES` 默认 0（全部）。
+可选变量：`PROXY_WORKERS` 默认 16（Actions 工作流设为 32）；`PROXY_TIMEOUT` 默认 12 秒；`UPSTREAM_LIMIT` 默认 2000，用于限制单个上游源的抽样条数；`MAX_NODES` 默认 0（全部）。
 
 
 ## Grok 专用输出格式

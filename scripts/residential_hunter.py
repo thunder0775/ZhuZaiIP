@@ -11,23 +11,19 @@ OUT=ROOT/"data"/"exports"; PRIVATE=ROOT/"data"/"private"
 TIMEOUT=int(os.getenv("PROXY_TIMEOUT","12")); WORKERS=max(1,min(32,int(os.getenv("PROXY_WORKERS","16"))))
 SSTP_TIMEOUT=max(1,int(os.getenv("SSTP_TIMEOUT","30"))); SSTP_LOG_LEVEL=max(0,min(4,int(os.getenv("SSTP_LOG_LEVEL","2"))))
 MAX_NODES=max(0,int(os.getenv("MAX_NODES","0")))
+UPSTREAM_LIMIT=max(1,int(os.getenv("UPSTREAM_LIMIT","2000")))
 CM_SSTP_SOURCE="https://sub.cmliussss.net/vpngate"
 # CM 的 /vpngate 端点当前可能返回 200 空正文；官方列表页仍提供 SSTP 主机名与端口。
 SSTP_FALLBACK_SOURCE="https://www.vpngate.net/en/"
 SOURCES={
  "socks5":"https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/socks5.json",
- "https":"https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/https.json",
  "sstp":CM_SSTP_SOURCE,
 }
-# 与当前快照重合度最高的公开上游；HTTP 源已移除。
+# EDT SOCKS5 331 条实测 101 个可用出口；Proxifly 5847 条实测 226 个，但体量过大，默认均匀抽样 2000 条。
+# HTTPS 三源合计 1353 条只产出 1 个可用出口，已移除；Hookzof 与 Proxifly 内容重复且新增 0 条，已移除。
 UPSTREAM_SOURCES={
  "socks5":[
   "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt",
-  "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt",
- ],
- "https":[
-  "https://raw.githubusercontent.com/zloi-user/hideip.me/main/https.txt",
-  "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/https/data.txt",
  ],
  "sstp":[SSTP_FALLBACK_SOURCE],
 }
@@ -85,6 +81,11 @@ def parse_plain_proxy_list(body,protocol):
    seen.add(value); values.append(value)
  return values
 
+def sample_values(values,limit):
+ if limit<=0 or len(values)<=limit: return values
+ step=len(values)/limit
+ return [values[int(i*step)] for i in range(limit)]
+
 def parse_source_values(protocol,url,body):
  if url.lower().endswith(".json"):
   data=json.loads(body)
@@ -97,6 +98,7 @@ def parse_source_values(protocol,url,body):
 
 def fetch_sources():
  nodes=[]; seen=set(); source_stats={"cm_sstp_count":0,"sstp_fallback_count":0,"sstp_fallback_used":False,"source_counts":{},"source_raw_counts":{},"errors":{}}
+ upstream_urls={u for urls in UPSTREAM_SOURCES.values() for u in urls}
  def collect(protocol,url,values):
   n=0
   for uri in values:
@@ -114,6 +116,7 @@ def fetch_sources():
     body=fetch(url)
     values=parse_source_values(protocol,url,body)
     source_stats["source_raw_counts"][url]=len(values)
+    if url in upstream_urls and url!=SSTP_FALLBACK_SOURCE: values=sample_values(values,UPSTREAM_LIMIT)
     n=collect(protocol,url,values)
     source_stats["source_counts"][url]=n
     if protocol=="sstp" and url==CM_SSTP_SOURCE:
@@ -403,9 +406,10 @@ def write_reports(rows,total,source_stats=None):
  company_rank=sorted([{"company":k,**v} for k,v in history["companies"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
  (OUT/"ISP优先级统计.json").write_text(json.dumps({"asns":asn_rank,"companies":company_rank},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  stats={
-  "source":"CM-JieDian chain-proxy public pools + high-probability upstreams",
+  "source":"CM-JieDian chain-proxy public pools + capped SOCKS5 upstream",
   "source_urls":SOURCES,
   "upstream_urls":UPSTREAM_SOURCES,
+  "upstream_limit":UPSTREAM_LIMIT,
   "sstp_fallback_url":SSTP_FALLBACK_SOURCE,
   "source_counts":source_stats.get("source_counts",{}),
   "source_raw_counts":source_stats.get("source_raw_counts",{}),
@@ -427,7 +431,7 @@ def write_reports(rows,total,source_stats=None):
   "netcoffee_successes":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response")}),
   "netcoffee_failures":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_error")}),
   "netcoffee_incomplete":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response") and r.get("netcoffee_data_complete") is not True}),
-  "note":"HTTP 源已移除；SOCKS5/HTTPS 增加高概率上游；SSTP 同时读取 CM 镜像与 VPN Gate 官方列表。家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。SSTP 公开池通常被标为 VPN/机房，单独输出可用 SSTP，不混入住宅清单。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。",
+  "note":"HTTP/HTTPS 源已移除；SOCKS5 保留 EDT 主源，Proxifly 上游默认均匀抽样 2000 条；SSTP 同时读取 CM 镜像与 VPN Gate 官方列表。家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。SSTP 公开池通常被标为 VPN/机房，单独输出可用 SSTP，不混入住宅清单。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。",
  }
  (OUT/"检测统计.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 

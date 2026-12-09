@@ -166,8 +166,35 @@ def proxy_exit(node):
  uri=node["uri"]
  if node["scheme"]=="socks5": uri="socks5h://"+uri.split("://",1)[1]
  p={"http":uri,"https":uri}
- r=requests.get("https://api.ipify.org?format=json",proxies=p,timeout=(8,TIMEOUT),headers={"User-Agent":"ZhuZaiIP/3.0"})
- r.raise_for_status(); ip=str(r.json().get("ip") or "").strip(); ipaddress.ip_address(ip); return ip
+ errors=[]
+ probes=(
+  ("https://api.ipify.org?format=json","json"),
+  ("https://api64.ipify.org?format=json","json"),
+  ("https://ifconfig.co/json","json"),
+ )
+ for url,kind in probes:
+  try:
+   r=requests.get(url,proxies=p,timeout=(8,TIMEOUT),headers={"User-Agent":"ZhuZaiIP/4.0"})
+   r.raise_for_status()
+   data=r.json() if kind=="json" else {}
+   ip=str(data.get("ip") or "").strip()
+   ipaddress.ip_address(ip)
+   return ip
+  except Exception as e:
+   errors.append(str(e)[:120])
+ raise RuntimeError("所有出口探针均失败: "+" | ".join(errors[-3:]))
+
+def classify_error(error):
+ msg=str(error).lower()
+ if any(x in msg for x in ("name or service not known","temporary failure in name resolution","getaddrinfo failed","nodename nor servname")): return "DNS解析失败"
+ if any(x in msg for x in ("connection refused","actively refused")): return "连接被拒绝"
+ if "connecttimeout" in msg or "connect timed out" in msg: return "连接超时"
+ if "readtimeout" in msg or "read timed out" in msg: return "读取超时"
+ if any(x in msg for x in ("certificate_verify_failed","sslcertverificationerror","certificate verify failed")): return "TLS证书验证失败"
+ if any(x in msg for x in ("socks5", "socks connection", "sockshttpconnectionpool")): return "SOCKS握手/代理错误"
+ if any(x in msg for x in ("invalid proxy", "代理 uri 无效")): return "代理地址无效"
+ if any(x in msg for x in ("connection reset","connection aborted","remote end closed")): return "上游连接中断"
+ return "其他错误"
 
 def sstp_exit(node):
  if not shutil.which("sstpc"): raise RuntimeError("未安装 sstpc")
@@ -197,11 +224,11 @@ def sstp_exit(node):
   subprocess.run(["sudo","ip","link","delete","ppp0"],capture_output=True)
 
 def check(node):
- row={"protocol":node["protocol"],"proxy_host":node["host"],"proxy_port":node["port"],"exit_ip":"","classification":"检测失败","country":"","country_code":"","isp":"","org":"","asn":"","hosting":"","proxy_flag":"","error":"","_uri":node["uri"]}
+ row={"protocol":node["protocol"],"proxy_host":node["host"],"proxy_port":node["port"],"exit_ip":"","classification":"检测失败","country":"","country_code":"","isp":"","org":"","asn":"","hosting":"","proxy_flag":"","error_class":"","error":"","_uri":node["uri"]}
  try:
   ip=sstp_exit(node) if node["protocol"]=="sstp" else proxy_exit(node); d=inspect_exit(ip)
   row.update(exit_ip=ip,**d); row["proxy_flag"]=row.pop("proxy")
- except Exception as e: row["error"]=str(e)[:200]
+ except Exception as e: row["error_class"]=classify_error(e); row["error"]=str(e)[:500]
  return row
 
 def preferred_ips():
@@ -248,7 +275,7 @@ def write_reports(rows,total):
  OUT.mkdir(parents=True,exist_ok=True); PRIVATE.mkdir(parents=True,exist_ok=True)
  residential=[r for r in rows if r["classification"]=="家庭住宅IP" and r["exit_ip"]]
  failed=[r for r in rows if r["classification"]=="检测失败"]
- fields=["protocol","proxy_host","proxy_port","exit_ip","classification","country","country_code","isp","org","asn","hosting","proxy_flag","netcoffee_type","netcoffee_operator_type","netcoffee_native","netcoffee_score","netcoffee_sources","netcoffee_data_complete","netcoffee_valid_response","netcoffee_missing","netcoffee_isp","netcoffee_trust_score","netcoffee_error","error"]
+ fields=["protocol","proxy_host","proxy_port","exit_ip","classification","country","country_code","isp","org","asn","hosting","proxy_flag","error_class","netcoffee_type","netcoffee_operator_type","netcoffee_native","netcoffee_score","netcoffee_sources","netcoffee_data_complete","netcoffee_valid_response","netcoffee_missing","netcoffee_isp","netcoffee_trust_score","netcoffee_error","error"]
  with (OUT/"住宅代理检测报告.csv").open("w",newline="",encoding="utf-8-sig") as f:
   w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows({k:r.get(k,"") for k in fields} for r in rows)
  (OUT/"住宅IP列表.txt").write_text("".join(r["exit_ip"]+"\n" for r in residential),encoding="utf-8-sig")

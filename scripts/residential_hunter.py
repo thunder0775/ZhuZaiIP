@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*-
 """读取 CM-JieDian 链式代理公开池，实测出口并筛选疑似住宅上游。"""
 from __future__ import annotations
-import concurrent.futures, csv, html, ipaddress, json, os, re, shutil, signal, subprocess, sys, threading, time, urllib.parse, urllib.request
+import concurrent.futures, csv, html, ipaddress, json, os, re, shutil, signal, subprocess, sys, tempfile, threading, time, urllib.parse, urllib.request
 from pathlib import Path
 import requests
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"data"/"exports"; PRIVATE=ROOT/"data"/"private"
 TIMEOUT=int(os.getenv("PROXY_TIMEOUT","12")); WORKERS=max(1,min(32,int(os.getenv("PROXY_WORKERS","16"))))
+SSTP_TIMEOUT=max(1,int(os.getenv("SSTP_TIMEOUT","30"))); SSTP_LOG_LEVEL=max(0,min(4,int(os.getenv("SSTP_LOG_LEVEL","2"))))
 MAX_NODES=max(0,int(os.getenv("MAX_NODES","0")))
 CM_SSTP_SOURCE="https://sub.cmliussss.net/vpngate"
 # CM 的 /vpngate 端点当前可能返回 200 空正文；官方列表页仍提供 SSTP 主机名与端口。
@@ -270,17 +271,32 @@ def classify_error(error):
  if any(x in msg for x in ("connection reset","connection aborted","remote end closed")): return "上游连接中断"
  return "其他错误"
 
+def sstp_command(node):
+ return ["sudo","sstpc","--log-level",str(SSTP_LOG_LEVEL),"--log-stderr","--cert-warn","--tls-ext","--user",node["username"],"--password",node["password"],f'{node["host"]}:{node["port"]}',"noauth","require-mschap-v2","refuse-eap"]
+
+def _sstp_log_tail(log):
+ try:
+  log.flush(); log.seek(0); text=log.read().decode("utf-8","replace").strip()
+ except Exception: return ""
+ return re.sub(r"\s+"," ",text)[-1200:]
+
 def sstp_exit(node):
  if not shutil.which("sstpc"): raise RuntimeError("未安装 sstpc")
- cmd=["sudo","sstpc","--log-level","0","--log-stderr","--user",node["username"],"--password",node["password"],f'{node["host"]}:{node["port"]}',"noauth","require-mschap-v2","refuse-eap"]
- proc=subprocess.Popen(cmd,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+ log=tempfile.TemporaryFile(mode="w+b")
+ try: proc=subprocess.Popen(sstp_command(node),stdout=log,stderr=log,start_new_session=True)
+ except Exception:
+  log.close(); raise
  try:
-  end=time.time()+30
+  end=time.time()+SSTP_TIMEOUT
   while time.time()<end:
-   if proc.poll() is not None: raise RuntimeError("SSTP 连接失败")
+   if proc.poll() is not None:
+    detail=_sstp_log_tail(log)
+    raise RuntimeError("SSTP 连接失败"+(f": {detail}" if detail else ""))
    if subprocess.run(["ip","link","show","ppp0"],capture_output=True).returncode==0: break
    time.sleep(.5)
-  else: raise RuntimeError("SSTP 建立超时")
+  else:
+   detail=_sstp_log_tail(log)
+   raise RuntimeError("SSTP 建立超时"+(f": {detail}" if detail else ""))
   for _ in range(2):
    r=subprocess.run(["curl","--interface","ppp0","--max-time",str(TIMEOUT),"-fsS","https://api.ipify.org?format=json"],capture_output=True,text=True)
    if r.returncode==0:
@@ -296,6 +312,7 @@ def sstp_exit(node):
    except (ProcessLookupError,PermissionError): proc.kill()
    proc.wait(timeout=2)
   subprocess.run(["sudo","ip","link","delete","ppp0"],capture_output=True)
+  log.close()
 
 def check(node):
  row={"protocol":node["protocol"],"proxy_host":node["host"],"proxy_port":node["port"],"exit_ip":"","classification":"检测失败","country":"","country_code":"","isp":"","org":"","asn":"","hosting":"","proxy_flag":"","error_class":"","error":"","_uri":node["uri"]}

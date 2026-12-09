@@ -225,6 +225,14 @@ class ProxyPoolTests(unittest.TestCase):
             ],
         )
 
+    def test_sstp_command_enables_certificate_diagnostics(self):
+        node = hunter.parse_uri("sstp://vpn:vpn@public-vpn-153.opengw.net:443")
+        command = hunter.sstp_command(node)
+        self.assertIn("--log-stderr", command)
+        self.assertIn("--cert-warn", command)
+        self.assertIn("--tls-ext", command)
+        self.assertEqual(command[-3:], ["noauth", "require-mschap-v2", "refuse-eap"])
+
     def test_sstp_source_falls_back_when_cm_list_is_empty(self):
         sample = """
         <table><tr><td><p><span>SSTP Hostname :<br /><b><span style='color: #006600;' >public-vpn-153.opengw.net</span></b></span></p></td></tr></table>

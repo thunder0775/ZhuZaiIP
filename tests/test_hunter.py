@@ -123,6 +123,12 @@ class ProxyPoolTests(unittest.TestCase):
                     result = hunter.inspect_exit(ip)
                 self.assertNotEqual(result["classification"], "家庭住宅IP")
 
+
+    def test_proxy_error_classification(self):
+        self.assertEqual(hunter.classify_error("ConnectTimeoutError: timed out"), "连接超时")
+        self.assertEqual(hunter.classify_error("SSLCertVerificationError: certificate verify failed"), "TLS证书验证失败")
+        self.assertEqual(hunter.classify_error("Connection refused"), "连接被拒绝")
+
     def test_pool_sources_are_chain_proxy_sources(self):
         self.assertEqual(set(hunter.SOURCES), {"socks5", "http", "https", "sstp"})
         self.assertTrue(hunter.SOURCES["sstp"].endswith("/vpngate"))

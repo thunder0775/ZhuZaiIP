@@ -191,7 +191,7 @@ def classify_error(error):
  if "connecttimeout" in msg or "connect timed out" in msg: return "连接超时"
  if "readtimeout" in msg or "read timed out" in msg: return "读取超时"
  if any(x in msg for x in ("certificate_verify_failed","sslcertverificationerror","certificate verify failed")): return "TLS证书验证失败"
- if any(x in msg for x in ("socks5", "socks connection", "sockshttpconnectionpool")): return "SOCKS握手/代理错误"
+ if any(x in msg for x in ("socks5", "socks connection", "sockshttpconnectionpool", "sockshttpsconnectionpool")): return "SOCKS握手/代理错误"
  if any(x in msg for x in ("invalid proxy", "代理 uri 无效")): return "代理地址无效"
  if any(x in msg for x in ("connection reset","connection aborted","remote end closed")): return "上游连接中断"
  return "其他错误"

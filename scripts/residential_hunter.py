@@ -136,7 +136,7 @@ def inspect_exit(ip):
  is_mobile=flags.get("mobile") is True or ip_type=="mobile"
  # 用户要求：ISP 运营商 + 原生 IP 才纳入家庭住宅候选；明确机房/代理/移动网段排除。
  isp_operator=(operator_type=="ISP" or (ip_type in ("residential","isp") and bool(network.get("isp") or operator.get("name"))))
- complete_ok=(data_complete is not False and not missing)
+ complete_ok=(data_complete is True and not missing)
  if coffee_error:
   label="Net.Coffee查询失败"
  elif is_hosting or is_proxy:
@@ -302,7 +302,7 @@ def write_reports(rows,total):
  asn_rank=sorted([{"asn":k,**v} for k,v in history["asns"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
  company_rank=sorted([{"company":k,**v} for k,v in history["companies"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
  (OUT/"ISP优先级统计.json").write_text(json.dumps({"asns":asn_rank,"companies":company_rank},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
- stats={"source":"CM-JieDian chain-proxy public pools","source_urls":SOURCES,"total_candidates":total,"tested":len(rows),"isp_confirmed_exits":len({r["exit_ip"] for r in rows if r.get("netcoffee_isp") and r.get("exit_ip")}),"residential_or_isp_candidates":len(residential),"failed":len(failed),"other_or_unconfirmed":len(rows)-len(residential)-len(failed),"netcoffee_queried_exits":len({r["exit_ip"] for r in rows if r.get("exit_ip")}),"netcoffee_successes":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response")}),"netcoffee_failures":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_error")}),"netcoffee_incomplete":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response") and r.get("netcoffee_data_complete") is False}),"note":"家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。"}
+ stats={"source":"CM-JieDian chain-proxy public pools","source_urls":SOURCES,"total_candidates":total,"tested":len(rows),"isp_confirmed_exits":len({r["exit_ip"] for r in rows if r.get("netcoffee_isp") and r.get("exit_ip")}),"residential_or_isp_candidates":len(residential),"failed":len(failed),"other_or_unconfirmed":len(rows)-len(residential)-len(failed),"netcoffee_queried_exits":len({r["exit_ip"] for r in rows if r.get("exit_ip")}),"netcoffee_successes":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response")}),"netcoffee_failures":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_error")}),"netcoffee_incomplete":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response") and r.get("netcoffee_data_complete") is not True}),"note":"家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。"}
  (OUT/"检测统计.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
 
 def main():

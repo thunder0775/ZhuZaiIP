@@ -2,27 +2,107 @@
   "asns": [
     {
       "asn": "AS4808",
-      "count": 4,
-      "isp_count": 4,
+      "count": 15,
+      "isp_count": 15,
       "last_seen": "2026-12-09",
       "isp": "China Unicom Beijing Province Network",
       "org": "China Unicom"
     },
     {
       "asn": "AS7713",
-      "count": 2,
-      "isp_count": 2,
+      "count": 4,
+      "isp_count": 4,
       "last_seen": "2026-12-09",
       "isp": "PT Telekomunikasi Indonesia",
-      "org": "PT TELKOM INDONESIA"
+      "org": "PT TELKOM INDONESIA Menara Multimedia Lt.7 Jl. Kebon sirih No.12 JAKARTA"
     },
     {
       "asn": "AS263995",
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "LINK BRASIL LTDA",
       "org": "ECONECT TELECOM LTDA"
+    },
+    {
+      "asn": "AS22884",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
+      "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
+    },
+    {
+      "asn": "AS262868",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Itnet ltda",
+      "org": "Itnet ltda"
+    },
+    {
+      "asn": "AS4515",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "PCCW IMS Ltd (PCCW Business Internet Access)",
+      "org": "PCCW IMS Ltd (PCCW Business Internet Access)"
+    },
+    {
+      "asn": "AS262807",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Redfox Telecomunicações Ltda.",
+      "org": "Redfox Telecomunicações Ltda."
+    },
+    {
+      "asn": "AS59668",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Turon Media XK",
+      "org": "Turon Media XK"
+    },
+    {
+      "asn": "AS35047",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Abissnet sh.a.",
+      "org": "Abissnet"
+    },
+    {
+      "asn": "AS45700",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "PT Starlink Services Indonesia",
+      "org": "General placeholder reference for all IPv4 addresses"
+    },
+    {
+      "asn": "AS203540",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Witel Srl",
+      "org": "Witel Srl"
+    },
+    {
+      "asn": "AS272992",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "CABLE & TV YOPAL S.A.S (INTERNET INALÁMBRICO)",
+      "org": "CABLE & TV YOPAL S.A.S (INTERNET INALÁMBRICO)"
+    },
+    {
+      "asn": "AS9299",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Philippine Long Distance Telephone Company",
+      "org": "PLDT_BNKC10Ki01_DHCP"
     },
     {
       "asn": "AS53062",
@@ -31,22 +111,6 @@
       "last_seen": "2026-12-09",
       "isp": "ACESSOLINE TELECOMUNICACOES LTDA",
       "org": "ACESSOLINE TELECOMUNICACOES LTDA"
-    },
-    {
-      "asn": "AS22884",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
-      "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
-    },
-    {
-      "asn": "AS262868",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Itnet ltda",
-      "org": "Itnet ltda"
     },
     {
       "asn": "AS4775",
@@ -65,14 +129,6 @@
       "org": "NEXTNET S.A.C"
     },
     {
-      "asn": "AS4515",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "PCCW IMS Ltd (PCCW Business Internet Access)",
-      "org": "PCCW IMS Ltd (PCCW Business Internet Access)"
-    },
-    {
       "asn": "AS34757",
       "count": 1,
       "isp_count": 1,
@@ -81,28 +137,12 @@
       "org": "RU-ISP-SIBNET-NSK-2"
     },
     {
-      "asn": "AS262807",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Redfox Telecomunicações Ltda.",
-      "org": "Redfox Telecomunicações Ltda."
-    },
-    {
       "asn": "AS23201",
       "count": 1,
       "isp_count": 1,
       "last_seen": "2026-12-09",
       "isp": "Telecel S.A.",
       "org": "Telecel S.A."
-    },
-    {
-      "asn": "AS59668",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Turon Media XK",
-      "org": "Turon Media XK"
     },
     {
       "asn": "AS37403",
@@ -121,14 +161,6 @@
       "org": "FAMILYNET JAPAN CORPORATION"
     },
     {
-      "asn": "AS35047",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Abissnet sh.a.",
-      "org": "Abissnet"
-    },
-    {
       "asn": "AS58678",
       "count": 1,
       "isp_count": 1,
@@ -137,54 +169,262 @@
       "org": "Thane area"
     },
     {
-      "asn": "AS45700",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "PT Starlink Services Indonesia",
-      "org": "General placeholder reference for all IPv4 addresses"
-    },
-    {
-      "asn": "AS203540",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Witel Srl",
-      "org": "Witel Srl"
-    },
-    {
       "asn": "AS9269",
       "count": 1,
       "isp_count": 1,
       "last_seen": "2026-12-09",
       "isp": "Hong Kong Broadband Network Ltd.",
       "org": "Hong Kong Broadband Network Limited"
+    },
+    {
+      "asn": "AS22773",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Cox Communications, LLC",
+      "org": "Cox Communications Inc."
+    },
+    {
+      "asn": "AS12389",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "PJSC Rostelecom",
+      "org": "POL-PPPOE-NET-UNL"
+    },
+    {
+      "asn": "AS38011",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "GramBangla Systems Limites, Internet and Data Communication",
+      "org": "GramBangla Systems Limited, Internet Service Provider"
+    },
+    {
+      "asn": "AS26599",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "TELEFÔNICA BRASIL S.A",
+      "org": "TELEFÔNICA BRASIL S.A"
+    },
+    {
+      "asn": "AS34700",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "MAXNET TELECOM, LTD",
+      "org": "KHARKOV-MAXNET-N7"
+    },
+    {
+      "asn": "AS20632",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "PJSC MegaFon",
+      "org": "PJSC MegaFon"
+    },
+    {
+      "asn": "AS28840",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Kazan Broad-band access pools",
+      "org": "TATARBROADBANDNETS"
+    },
+    {
+      "asn": "AS264778",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "TotalCom Venezuela C.A.",
+      "org": "Cogent Communications, LLC"
+    },
+    {
+      "asn": "AS52468",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "UFINET PANAMA S.A.",
+      "org": "KOLVECH S.A. (TELECOMVAS)"
+    },
+    {
+      "asn": "AS22381",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "SAMM TECNOLOGIA E TELECOMUNICACOES S.A",
+      "org": "ASSOCIAÇÃO TAMBORÉ RESIDENCIAL 2"
+    },
+    {
+      "asn": "AS28048",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Internet Para Todos - Gobierno de La Rioja",
+      "org": "Internet Para Todos - Gobierno de La Rioja"
+    },
+    {
+      "asn": "AS138881",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "PT INDONESIA TRANS NETWORK",
+      "org": "PT INDONESIA TRANS NETWORK"
+    },
+    {
+      "asn": "AS264628",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "CORPORACION FIBEX TELECOM, C.A.",
+      "org": "NETPORT TELECOM, C.A."
+    },
+    {
+      "asn": "AS272987",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "CABLE CAUCA COMUNICACIONES S.A.S.",
+      "org": "Cogent Communications, LLC"
+    },
+    {
+      "asn": "AS265981",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Linknet Telecomunicações LTDA",
+      "org": "Linknet Telecomunicações LTDA"
+    },
+    {
+      "asn": "AS55501",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "141-143 Maulana Shaukat Ali Road",
+      "org": "Lahore Internet Users - TW"
+    },
+    {
+      "asn": "AS269931",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "WIRELESS MULTI SERVICE VARGAS CABRERA, S. R. L",
+      "org": "WIRELESS MULTI SERVICE VARGAS CABRERA, S. R. L"
+    },
+    {
+      "asn": "AS28458",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "IENTC S DE RL DE CV",
+      "org": "IENTC S DE RL DE CV"
     }
   ],
   "companies": [
     {
       "company": "China Unicom",
-      "count": 4,
-      "isp_count": 4,
+      "count": 15,
+      "isp_count": 15,
       "last_seen": "2026-12-09",
       "isp": "China Unicom Beijing Province Network",
       "org": "China Unicom"
     },
     {
       "company": "PT TELKOM INDONESIA",
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "PT Telekomunikasi Indonesia",
       "org": "PT TELKOM INDONESIA"
     },
     {
       "company": "ECONECT TELECOM LTDA",
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "LINK BRASIL LTDA",
       "org": "ECONECT TELECOM LTDA"
+    },
+    {
+      "company": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
+      "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
+    },
+    {
+      "company": "Itnet ltda",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Itnet ltda",
+      "org": "Itnet ltda"
+    },
+    {
+      "company": "PCCW IMS Ltd (PCCW Business Internet Access)",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "PCCW IMS Ltd (PCCW Business Internet Access)",
+      "org": "PCCW IMS Ltd (PCCW Business Internet Access)"
+    },
+    {
+      "company": "Redfox Telecomunicações Ltda.",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Redfox Telecomunicações Ltda.",
+      "org": "Redfox Telecomunicações Ltda."
+    },
+    {
+      "company": "Turon Media XK",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Turon Media XK",
+      "org": "Turon Media XK"
+    },
+    {
+      "company": "Abissnet",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Abissnet sh.a.",
+      "org": "Abissnet"
+    },
+    {
+      "company": "General placeholder reference for all IPv4 addresses",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "PT Starlink Services Indonesia",
+      "org": "General placeholder reference for all IPv4 addresses"
+    },
+    {
+      "company": "Witel Srl",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "Witel Srl",
+      "org": "Witel Srl"
+    },
+    {
+      "company": "Cogent Communications, LLC",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "CABLE CAUCA COMUNICACIONES S.A.S.",
+      "org": "Cogent Communications, LLC"
+    },
+    {
+      "company": "CABLE & TV YOPAL S.A.S (INTERNET INALÁMBRICO)",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-09",
+      "isp": "CABLE & TV YOPAL S.A.S (INTERNET INALÁMBRICO)",
+      "org": "CABLE & TV YOPAL S.A.S (INTERNET INALÁMBRICO)"
     },
     {
       "company": "ACESSOLINE TELECOMUNICACOES LTDA",
@@ -193,22 +433,6 @@
       "last_seen": "2026-12-09",
       "isp": "ACESSOLINE TELECOMUNICACOES LTDA",
       "org": "ACESSOLINE TELECOMUNICACOES LTDA"
-    },
-    {
-      "company": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
-      "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
-    },
-    {
-      "company": "Itnet ltda",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Itnet ltda",
-      "org": "Itnet ltda"
     },
     {
       "company": "GBB-MAKATI-IP-POOL",
@@ -227,14 +451,6 @@
       "org": "NEXTNET S.A.C"
     },
     {
-      "company": "PCCW IMS Ltd (PCCW Business Internet Access)",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "PCCW IMS Ltd (PCCW Business Internet Access)",
-      "org": "PCCW IMS Ltd (PCCW Business Internet Access)"
-    },
-    {
       "company": "RU-ISP-SIBNET-NSK-2",
       "count": 1,
       "isp_count": 1,
@@ -243,28 +459,12 @@
       "org": "RU-ISP-SIBNET-NSK-2"
     },
     {
-      "company": "Redfox Telecomunicações Ltda.",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Redfox Telecomunicações Ltda.",
-      "org": "Redfox Telecomunicações Ltda."
-    },
-    {
       "company": "Telecel S.A.",
       "count": 1,
       "isp_count": 1,
       "last_seen": "2026-12-09",
       "isp": "Telecel S.A.",
       "org": "Telecel S.A."
-    },
-    {
-      "company": "Turon Media XK",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Turon Media XK",
-      "org": "Turon Media XK"
     },
     {
       "company": "Info-Gro (PTY) Ltd",
@@ -283,14 +483,6 @@
       "org": "FAMILYNET JAPAN CORPORATION"
     },
     {
-      "company": "Abissnet",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Abissnet sh.a.",
-      "org": "Abissnet"
-    },
-    {
       "company": "Thane area",
       "count": 1,
       "isp_count": 1,
@@ -299,28 +491,164 @@
       "org": "Thane area"
     },
     {
-      "company": "General placeholder reference for all IPv4 addresses",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "PT Starlink Services Indonesia",
-      "org": "General placeholder reference for all IPv4 addresses"
-    },
-    {
-      "company": "Witel Srl",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Witel Srl",
-      "org": "Witel Srl"
-    },
-    {
       "company": "Hong Kong Broadband Network Limited",
       "count": 1,
       "isp_count": 1,
       "last_seen": "2026-12-09",
       "isp": "Hong Kong Broadband Network Ltd.",
       "org": "Hong Kong Broadband Network Limited"
+    },
+    {
+      "company": "Cox Communications Inc.",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Cox Communications, LLC",
+      "org": "Cox Communications Inc."
+    },
+    {
+      "company": "POL-PPPOE-NET-UNL",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "PJSC Rostelecom",
+      "org": "POL-PPPOE-NET-UNL"
+    },
+    {
+      "company": "GramBangla Systems Limited, Internet Service Provider",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "GramBangla Systems Limites, Internet and Data Communication",
+      "org": "GramBangla Systems Limited, Internet Service Provider"
+    },
+    {
+      "company": "TELEFÔNICA BRASIL S.A",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "TELEFÔNICA BRASIL S.A",
+      "org": "TELEFÔNICA BRASIL S.A"
+    },
+    {
+      "company": "KHARKOV-MAXNET-N7",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "MAXNET TELECOM, LTD",
+      "org": "KHARKOV-MAXNET-N7"
+    },
+    {
+      "company": "PJSC MegaFon",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "PJSC MegaFon",
+      "org": "PJSC MegaFon"
+    },
+    {
+      "company": "TATARBROADBANDNETS",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Kazan Broad-band access pools",
+      "org": "TATARBROADBANDNETS"
+    },
+    {
+      "company": "KOLVECH S.A. (TELECOMVAS)",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "UFINET PANAMA S.A.",
+      "org": "KOLVECH S.A. (TELECOMVAS)"
+    },
+    {
+      "company": "ASSOCIAÇÃO TAMBORÉ RESIDENCIAL 2",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "SAMM TECNOLOGIA E TELECOMUNICACOES S.A",
+      "org": "ASSOCIAÇÃO TAMBORÉ RESIDENCIAL 2"
+    },
+    {
+      "company": "Internet Para Todos - Gobierno de La Rioja",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Internet Para Todos - Gobierno de La Rioja",
+      "org": "Internet Para Todos - Gobierno de La Rioja"
+    },
+    {
+      "company": "PT INDONESIA TRANS NETWORK",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "PT INDONESIA TRANS NETWORK",
+      "org": "PT INDONESIA TRANS NETWORK"
+    },
+    {
+      "company": "NETPORT TELECOM, C.A.",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "CORPORACION FIBEX TELECOM, C.A.",
+      "org": "NETPORT TELECOM, C.A."
+    },
+    {
+      "company": "SMERMN2025070488542_ENTERPRISE CLIENT",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Philippine Long Distance Telephone Company",
+      "org": "SMERMN2025070488542_ENTERPRISE CLIENT"
+    },
+    {
+      "company": "Linknet Telecomunicações LTDA",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Linknet Telecomunicações LTDA",
+      "org": "Linknet Telecomunicações LTDA"
+    },
+    {
+      "company": "PT TELKOM INDONESIA Menara Multimedia Lt.7 Jl. Kebon sirih No.12 JAKARTA",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "PT Telekomunikasi Indonesia",
+      "org": "PT TELKOM INDONESIA Menara Multimedia Lt.7 Jl. Kebon sirih No.12 JAKARTA"
+    },
+    {
+      "company": "PLDT_BNKC10Ki01_DHCP",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "Philippine Long Distance Telephone Company",
+      "org": "PLDT_BNKC10Ki01_DHCP"
+    },
+    {
+      "company": "Lahore Internet Users - TW",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "141-143 Maulana Shaukat Ali Road",
+      "org": "Lahore Internet Users - TW"
+    },
+    {
+      "company": "WIRELESS MULTI SERVICE VARGAS CABRERA, S. R. L",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "WIRELESS MULTI SERVICE VARGAS CABRERA, S. R. L",
+      "org": "WIRELESS MULTI SERVICE VARGAS CABRERA, S. R. L"
+    },
+    {
+      "company": "IENTC S DE RL DE CV",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "IENTC S DE RL DE CV",
+      "org": "IENTC S DE RL DE CV"
     }
   ]
 }\n

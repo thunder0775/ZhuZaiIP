@@ -12,11 +12,13 @@
 
 ## 检测与输出
 1. 获取以上代理池并解析 SOCKS5、HTTP、HTTPS、SSTP。
-2. 每条代理实际访问公网 IP 回显接口，取得代理出口 IP，不使用代理服务器 IP 或 GitHub Runner IP。
-3. 通过 `https://ip.net.coffee/api/geoip/{IP}` 与 `https://ip.net.coffee/api/iprisk/{IP}` 查询出口 IP 的国家、ASN、ISP、企业、IP 类型及信任分数；查询失败时用 ipwho.is 交叉补充基础归属，但不会把回退结果冒充 Net.Coffee 的 ISP 确认。
-4. 仅将通过实测、未被标记为 hosting/proxy 且 ISP 命中常见家宽运营商的节点列为「疑似住宅」。
-5. SOCKS5 使用 socks5h 远端 DNS。
-6. 认证 URI 只写入私有 Actions Artifact，不提交到公开仓库。
+2. 每条代理实际连接公网出口探针；依次尝试多个 HTTPS 回显服务，不关闭 TLS 证书验证。
+3. 对每个唯一出口 IP 查询新版 Net.Coffee API：`https://ipnet.coffee/api/v1/ip/{IP}?locale=zh`。按官方 JSON 字段读取 `network.isp`、`type`、`registry.native`、`flags`、`data_complete`、ASN 和纯净度分数。
+4. 家庭住宅IP必须满足：运营商/ISP 信息明确、网络类型为 residential（或明确 ISP）、`registry.native=true`、数据完整，且没有 datacenter、proxy、VPN、Tor 或 mobile 标记。未满足的记录不混入住宅输出。
+5. Net.Coffee 免费接口按每分钟 100 次限制节流，并对临时错误有限重试；报告分别统计唯一出口查询数、有效响应数、失败数和数据不完整数。
+6. 代理连接失败按 DNS、连接拒绝、连接超时、读取超时、TLS 证书、SOCKS/代理握手等类别归档。
+7. SOCKS5 使用 socks5h 远端 DNS。
+8. 认证 URI 只写入私有 Actions Artifact，不提交到公开仓库。
 
 公开报告：
 - `data/exports/住宅IP列表.txt`：疑似住宅出口 IP。

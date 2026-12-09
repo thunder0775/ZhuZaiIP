@@ -13,8 +13,8 @@
 ## 检测与输出
 1. 获取以上代理池并解析 SOCKS5、HTTP、HTTPS、SSTP。
 2. 每条代理实际连接公网出口探针；依次尝试多个 HTTPS 回显服务，不关闭 TLS 证书验证。
-3. 对每个唯一出口 IP 查询新版 Net.Coffee API：`https://ipnet.coffee/api/v1/ip/{IP}?locale=zh`。按官方 JSON 字段读取 `network.isp`、`type`、`registry.native`、`flags`、`data_complete`、ASN 和纯净度分数。
-4. 家庭住宅IP必须满足：运营商/ISP 信息明确、网络类型为 residential（或明确 ISP）、`registry.native=true`、数据完整，且没有 datacenter、proxy、VPN、Tor 或 mobile 标记。未满足的记录不混入住宅输出。
+3. 对每个唯一出口 IP 查询新版 Net.Coffee API：`https://ipnet.coffee/api/v1/ip/{IP}?locale=zh`。按官方 JSON 字段读取 `type`、`registry.native`、`registry.operator.asn/name`、`flags`、`data_complete` 和纯净度分数。官方响应没有独立 `operator_type` 字段：仅当 `type=residential` 且 `registry.operator` 含 ASN/名称时，程序将运营商类型归一为 ISP。
+4. 家庭住宅IP必须满足：`type=residential`、`registry.operator` 含 ASN/运营商名称（归一为 ISP）、`registry.native=true`、`data_complete=true` 且 `missing=[]`，同时没有 datacenter、proxy、VPN、Tor 或 mobile 标记。未满足的记录不混入住宅输出。
 5. Net.Coffee 免费接口按每分钟 100 次限制节流，并对临时错误有限重试；报告分别统计唯一出口查询数、有效响应数、失败数和数据不完整数。
 6. 代理连接失败按 DNS、连接拒绝、连接超时、读取超时、TLS 证书、SOCKS/代理握手等类别归档。
 7. SOCKS5 使用 socks5h 远端 DNS。
@@ -42,4 +42,4 @@
 ## Grok 专用输出格式
 
 默认优选入口为 `172.64.229.19:443`，可在 `data/preferred_ips.txt` 中逐行配置其他 `IP:端口`，或在 Actions 环境变量 `PREFERRED_IPS` 中用逗号分隔覆盖。协议标记：SOCKS5=`S5`、HTTP=`hp`、HTTPS=`xh`、SSTP=`SP`。国家标记使用落地国家/地区中文简称首字。生成文件位于私有 Artifact `residential-proxy-upstreams` 内的 `Grok专用.txt`。
-\n\n## ISP 识别与历史优先级\n\nNet.Coffee 返回 ISP 类型时，报告单独标记为 `ISP`，与住宅、机房/代理区分；ISP 与住宅候选均会生成 Grok 上游，但仍优先排除 hosting/proxy。每轮按唯一出口 IP 统计一次，避免同一出口被多条代理重复计数。ASN 与企业出现次数跨 Actions 运行累计，生成 `ISP优先级统计.json`，后续可据此提高常出现 ISP ASN/企业的筛选优先级。Net.Coffee 未返回明确 ISP 类型时不推断为 ISP；查询失败会在 CSV 和统计文件中标明。\n
+\n\n## ISP 识别与历史优先级\n\nNet.Coffee 的公开 API 没有独立 `operator_type` 字段；程序根据 `type=residential` 且 `registry.operator` 存在 ASN/名称，将运营商类型归一为 `ISP`。只有 `registry.native=true` 且数据完整时才标记为 `家庭住宅IP` 并生成 Grok 上游。每轮按唯一出口 IP 统计一次，避免同一出口被多条代理重复计数。ASN 与企业出现次数跨 Actions 运行累计，生成 `ISP优先级统计.json`，后续可据此提高常出现 ISP ASN/企业的筛选优先级。Net.Coffee 未返回明确 ISP 类型时不推断为 ISP；查询失败会在 CSV 和统计文件中标明。\n

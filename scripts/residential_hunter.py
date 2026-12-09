@@ -114,6 +114,8 @@ def inspect_exit(ip):
  operator=_obj(registry.get("operator"))
  flags=_obj(root.get("flags"))
  if not payload and not coffee_error: coffee_error="Net.Coffee 返回空响应"
+ if payload and not any(k in root for k in ("ip","type","location","network","registry")):
+  coffee_error="Net.Coffee 响应缺少 IP 情报字段"
 
  # 新版 API 字段按官方结构读取；保留原始 JSON 便于逐条核验。
  country=str(location.get("country") or "")
@@ -128,7 +130,7 @@ def inspect_exit(ip):
  score=root.get("score")
  data_complete=root.get("data_complete")
  missing=root.get("missing") if isinstance(root.get("missing"),list) else []
- is_native=native is True or str(native).strip().lower() in ("true","1","yes","native")
+ is_native=native is True or str(native).strip().lower() in ("true","1","yes","native","原生","原生ip") or "native" in str(native).lower() or "原生" in str(native)
  is_hosting=flags.get("datacenter") is True or ip_type in ("datacenter","vpn","tor")
  is_proxy=ip_type=="proxy" or any(flags.get(k) is True for k in ("proxy","vpn","tor"))
  is_mobile=flags.get("mobile") is True or ip_type=="mobile"
@@ -154,7 +156,7 @@ def inspect_exit(ip):
   "isp":isp,"org":org,"asn":asn,"hosting":is_hosting,"proxy":is_proxy,
   "netcoffee_type":ip_type,"netcoffee_operator_type":operator_type,
   "netcoffee_native":native,"netcoffee_score":score,"netcoffee_sources":root.get("sources",""),
-  "netcoffee_data_complete":data_complete,"netcoffee_missing":json.dumps(missing,ensure_ascii=False),
+  "netcoffee_data_complete":data_complete,"netcoffee_valid_response":not bool(coffee_error),"netcoffee_missing":json.dumps(missing,ensure_ascii=False),
   "netcoffee_isp":isp_operator,"netcoffee_trust_score":score,"netcoffee_error":coffee_error,
   "netcoffee_geo":payload,"netcoffee_iprisk":{}}
  with _lock: _cache[ip]=result
@@ -246,7 +248,7 @@ def write_reports(rows,total):
  OUT.mkdir(parents=True,exist_ok=True); PRIVATE.mkdir(parents=True,exist_ok=True)
  residential=[r for r in rows if r["classification"]=="家庭住宅IP" and r["exit_ip"]]
  failed=[r for r in rows if r["classification"]=="检测失败"]
- fields=["protocol","proxy_host","proxy_port","exit_ip","classification","country","country_code","isp","org","asn","hosting","proxy_flag","netcoffee_type","netcoffee_operator_type","netcoffee_native","netcoffee_score","netcoffee_sources","netcoffee_data_complete","netcoffee_missing","netcoffee_isp","netcoffee_trust_score","netcoffee_error","error"]
+ fields=["protocol","proxy_host","proxy_port","exit_ip","classification","country","country_code","isp","org","asn","hosting","proxy_flag","netcoffee_type","netcoffee_operator_type","netcoffee_native","netcoffee_score","netcoffee_sources","netcoffee_data_complete","netcoffee_valid_response","netcoffee_missing","netcoffee_isp","netcoffee_trust_score","netcoffee_error","error"]
  with (OUT/"住宅代理检测报告.csv").open("w",newline="",encoding="utf-8-sig") as f:
   w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows({k:r.get(k,"") for k in fields} for r in rows)
  (OUT/"住宅IP列表.txt").write_text("".join(r["exit_ip"]+"\n" for r in residential),encoding="utf-8-sig")
@@ -273,7 +275,7 @@ def write_reports(rows,total):
  asn_rank=sorted([{"asn":k,**v} for k,v in history["asns"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
  company_rank=sorted([{"company":k,**v} for k,v in history["companies"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
  (OUT/"ISP优先级统计.json").write_text(json.dumps({"asns":asn_rank,"companies":company_rank},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
- stats={"source":"CM-JieDian chain-proxy public pools","source_urls":SOURCES,"total_candidates":total,"tested":len(rows),"isp_confirmed_exits":len({r["exit_ip"] for r in rows if r.get("netcoffee_isp") and r.get("exit_ip")}),"residential_or_isp_candidates":len(residential),"failed":len(failed),"other_or_unconfirmed":len(rows)-len(residential)-len(failed),"netcoffee_queried_exits":len({r["exit_ip"] for r in rows if r.get("exit_ip")}),"netcoffee_successes":len({r["exit_ip"] for r in rows if r.get("exit_ip") and not r.get("netcoffee_error")}),"netcoffee_failures":sum(bool(r.get("netcoffee_error")) for r in rows),"note":"家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。"}
+ stats={"source":"CM-JieDian chain-proxy public pools","source_urls":SOURCES,"total_candidates":total,"tested":len(rows),"isp_confirmed_exits":len({r["exit_ip"] for r in rows if r.get("netcoffee_isp") and r.get("exit_ip")}),"residential_or_isp_candidates":len(residential),"failed":len(failed),"other_or_unconfirmed":len(rows)-len(residential)-len(failed),"netcoffee_queried_exits":len({r["exit_ip"] for r in rows if r.get("exit_ip")}),"netcoffee_successes":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response")}),"netcoffee_failures":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_error")}),"netcoffee_incomplete":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response") and r.get("netcoffee_data_complete") is False}),"note":"家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。"}
  (OUT/"检测统计.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
 
 def main():

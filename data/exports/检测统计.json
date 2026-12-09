@@ -1,20 +1,61 @@
 {
-  "source": "CM-JieDian chain-proxy public pools",
+  "source": "CM-JieDian chain-proxy public pools + high-probability upstreams",
   "source_urls": {
     "socks5": "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/socks5.json",
-    "http": "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/http.json",
     "https": "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/https.json",
     "sstp": "https://sub.cmliussss.net/vpngate"
   },
-  "total_candidates": 2092,
-  "tested": 2092,
-  "isp_confirmed_exits": 44,
-  "residential_or_isp_candidates": 42,
-  "failed": 1770,
-  "other_or_unconfirmed": 280,
-  "netcoffee_queried_exits": 285,
-  "netcoffee_successes": 285,
+  "upstream_urls": {
+    "socks5": [
+      "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt",
+      "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt"
+    ],
+    "https": [
+      "https://raw.githubusercontent.com/zloi-user/hideip.me/main/https.txt",
+      "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/https/data.txt"
+    ],
+    "sstp": [
+      "https://www.vpngate.net/en/"
+    ]
+  },
+  "sstp_fallback_url": "https://www.vpngate.net/en/",
+  "source_counts": {
+    "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/socks5.json": 331,
+    "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt": 5847,
+    "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt": 0,
+    "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/https.json": 1202,
+    "https://raw.githubusercontent.com/zloi-user/hideip.me/main/https.txt": 122,
+    "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/https/data.txt": 51,
+    "https://sub.cmliussss.net/vpngate": 0,
+    "https://www.vpngate.net/en/": 87
+  },
+  "source_raw_counts": {
+    "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/socks5.json": 331,
+    "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt": 6136,
+    "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt": 6136,
+    "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/https.json": 1202,
+    "https://raw.githubusercontent.com/zloi-user/hideip.me/main/https.txt": 848,
+    "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/https/data.txt": 793,
+    "https://sub.cmliussss.net/vpngate": 0,
+    "https://www.vpngate.net/en/": 87
+  },
+  "source_errors": {},
+  "sstp_source_errors": {},
+  "total_candidates": 7640,
+  "tested": 7640,
+  "isp_confirmed_exits": 34,
+  "residential_or_isp_candidates": 31,
+  "failed": 7312,
+  "other_or_unconfirmed": 297,
+  "sstp_candidates": 87,
+  "sstp_working": 0,
+  "sstp_residential": 0,
+  "cm_sstp_source_count": 0,
+  "sstp_fallback_used": true,
+  "sstp_fallback_count": 87,
+  "netcoffee_queried_exits": 307,
+  "netcoffee_successes": 307,
   "netcoffee_failures": 0,
   "netcoffee_incomplete": 0,
-  "note": "家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。"
-}\n
+  "note": "HTTP 源已移除；SOCKS5/HTTPS 增加高概率上游；SSTP 同时读取 CM 镜像与 VPN Gate 官方列表。家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。SSTP 公开池通常被标为 VPN/机房，单独输出可用 SSTP，不混入住宅清单。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。"
+}

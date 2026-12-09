@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """读取 CM-JieDian 链式代理公开池，实测出口并筛选疑似住宅上游。"""
 from __future__ import annotations
-import concurrent.futures, csv, ipaddress, json, os, re, shutil, signal, subprocess, sys, threading, time, urllib.parse, urllib.request
+import concurrent.futures, csv, html, ipaddress, json, os, re, shutil, signal, subprocess, sys, threading, time, urllib.parse, urllib.request
 from pathlib import Path
 import requests
 
@@ -10,12 +10,27 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"data"/"exports"; PRIVATE=ROOT/"data"/"private"
 TIMEOUT=int(os.getenv("PROXY_TIMEOUT","12")); WORKERS=max(1,min(32,int(os.getenv("PROXY_WORKERS","16"))))
 MAX_NODES=max(0,int(os.getenv("MAX_NODES","0")))
+CM_SSTP_SOURCE="https://sub.cmliussss.net/vpngate"
+# CM 的 /vpngate 端点当前可能返回 200 空正文；官方列表页仍提供 SSTP 主机名与端口。
+SSTP_FALLBACK_SOURCE="https://www.vpngate.net/en/"
 SOURCES={
  "socks5":"https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/socks5.json",
- "http":"https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/http.json",
  "https":"https://raw.githubusercontent.com/EDT-Pages/Proxy-List/main/data/https.json",
- "sstp":"https://sub.cmliussss.net/vpngate",
+ "sstp":CM_SSTP_SOURCE,
 }
+# 与当前快照重合度最高的公开上游；HTTP 源已移除。
+UPSTREAM_SOURCES={
+ "socks5":[
+  "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt",
+  "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt",
+ ],
+ "https":[
+  "https://raw.githubusercontent.com/zloi-user/hideip.me/main/https.txt",
+  "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/https/data.txt",
+ ],
+ "sstp":[SSTP_FALLBACK_SOURCE],
+}
+SSTP_HOST_RE=re.compile(r"SSTP\s*Hostname\s*:?\s*<br\s*/?>\s*<b[^>]*>(.*?)</b>",re.I|re.S)
 # 左侧为节点使用的优选入口，不是代理池服务器地址。
 # 可通过 GitHub Actions 变量 PREFERRED_IPS 覆盖，多个地址用逗号分隔。
 DEFAULT_PREFERRED_IPS = ["172.64.229.19:443"]
@@ -34,15 +49,54 @@ def parse_uri(uri):
  if scheme not in {"socks5","socks5h","http","https","sstp"} or not p.hostname or not p.port or not 1<=p.port<=65535: raise ValueError("代理 URI 无效或协议不支持")
  return {"uri":str(uri).strip(),"scheme":scheme,"protocol":"socks5" if scheme=="socks5h" else scheme,"host":p.hostname,"port":p.port,"username":urllib.parse.unquote(p.username or ""),"password":urllib.parse.unquote(p.password or "")}
 
-def fetch_sources():
- nodes=[]; seen=set()
- for protocol,url in SOURCES.items():
-  print(f"[来源] 读取 {protocol}",flush=True); body=fetch(url)
-  if protocol=="sstp": values=[x.strip() for x in body.splitlines() if x.strip().lower().startswith("sstp://")]
+def parse_vpngate_sstp(body):
+ values=[]; seen=set()
+ for match in SSTP_HOST_RE.finditer(body or ""):
+  hostport=html.unescape(re.sub(r"<[^>]+>","",match.group(1))).strip()
+  if not hostport: continue
+  if ":" in hostport:
+   host,port=hostport.rsplit(":",1)
   else:
-   data=json.loads(body)
-   if not isinstance(data,list): raise ValueError(f"{protocol} 来源格式错误")
-   values=[x.get("proxy","") for x in data if isinstance(x,dict)]
+   host,port=hostport,"443"
+  host=host.strip().rstrip("."); port=port.strip()
+  if not re.fullmatch(r"[A-Za-z0-9.-]+",host): continue
+  if not port.isdigit() or not 1<=int(port)<=65535: continue
+  uri=f"sstp://vpn:vpn@{host}:{int(port)}"
+  if uri not in seen:
+   seen.add(uri); values.append(uri)
+ return values
+
+PLAIN_PROXY_RE=re.compile(r"^(?:\[([0-9A-Fa-f:]+)\]|([A-Za-z0-9.-]+)):(\d{1,5})(?::.*)?$")
+
+def parse_plain_proxy_list(body,protocol):
+ values=[]; seen=set()
+ for raw in (body or "").splitlines():
+  line=raw.strip()
+  if not line or line.startswith("#"): continue
+  if "://" in line:
+   value=line.split()[0]
+  else:
+   match=PLAIN_PROXY_RE.match(line)
+   if not match: continue
+   host=match.group(1) or match.group(2)
+   value=f"{protocol}://{host}:{match.group(3)}"
+  if value not in seen:
+   seen.add(value); values.append(value)
+ return values
+
+def parse_source_values(protocol,url,body):
+ if url.lower().endswith(".json"):
+  data=json.loads(body)
+  if not isinstance(data,list): raise ValueError(f"{protocol} 来源格式错误")
+  return [x.get("proxy","") for x in data if isinstance(x,dict)]
+ if protocol=="sstp":
+  if url==SSTP_FALLBACK_SOURCE: return parse_vpngate_sstp(body)
+  return [x.strip() for x in body.splitlines() if x.strip().lower().startswith("sstp://")]
+ return parse_plain_proxy_list(body,protocol)
+
+def fetch_sources():
+ nodes=[]; seen=set(); source_stats={"cm_sstp_count":0,"sstp_fallback_count":0,"sstp_fallback_used":False,"source_counts":{},"source_raw_counts":{},"errors":{}}
+ def collect(protocol,url,values):
   n=0
   for uri in values:
    if not uri or uri in seen: continue
@@ -50,8 +104,26 @@ def fetch_sources():
    except Exception: continue
    if node["protocol"]!=protocol: continue
    seen.add(uri); node["source"]=url; nodes.append(node); n+=1
-  print(f"  {n} 条",flush=True)
- return nodes[:MAX_NODES] if MAX_NODES else nodes
+  print(f"  {n} 条新增",flush=True)
+  return n
+ for protocol,primary_url in SOURCES.items():
+  for url in [primary_url,*UPSTREAM_SOURCES.get(protocol,[])]:
+   print(f"[来源] 读取 {protocol}: {url}",flush=True)
+   try:
+    body=fetch(url)
+    values=parse_source_values(protocol,url,body)
+    source_stats["source_raw_counts"][url]=len(values)
+    n=collect(protocol,url,values)
+    source_stats["source_counts"][url]=n
+    if protocol=="sstp" and url==CM_SSTP_SOURCE:
+     source_stats["cm_sstp_count"]=len(values)
+    if protocol=="sstp" and url==SSTP_FALLBACK_SOURCE:
+     source_stats["sstp_fallback_count"]=len(values)
+   except Exception as e:
+    source_stats["errors"][url]=str(e)[:240]
+    print(f"[警告] {protocol} 来源失败: {e}",flush=True)
+ source_stats["sstp_fallback_used"]=source_stats["cm_sstp_count"]==0 and source_stats["sstp_fallback_count"]>0
+ return (nodes[:MAX_NODES] if MAX_NODES else nodes),source_stats
 
 def _flatten_fields(value, out=None):
  if out is None: out={}
@@ -273,18 +345,27 @@ def format_grok_lines(residential):
    entries.append(f"{front}#{tag}-{port}-{country}-Grok专用$"+uri)
  return entries
 
-def write_reports(rows,total):
+def write_reports(rows,total,source_stats=None):
+ source_stats=source_stats or {}
  OUT.mkdir(parents=True,exist_ok=True); PRIVATE.mkdir(parents=True,exist_ok=True)
  residential=[r for r in rows if r["classification"]=="家庭住宅IP" and r["exit_ip"]]
  failed=[r for r in rows if r["classification"]=="检测失败"]
+ working_sstp=[r for r in rows if r["protocol"]=="sstp" and r["exit_ip"] and r["classification"]!="检测失败"]
  fields=["protocol","proxy_host","proxy_port","exit_ip","classification","country","country_code","isp","org","asn","hosting","proxy_flag","error_class","netcoffee_type","netcoffee_operator_type","netcoffee_native","netcoffee_score","netcoffee_sources","netcoffee_data_complete","netcoffee_valid_response","netcoffee_missing","netcoffee_isp","netcoffee_trust_score","netcoffee_error","error"]
  with (OUT/"住宅代理检测报告.csv").open("w",newline="",encoding="utf-8-sig") as f:
   w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows({k:r.get(k,"") for k in fields} for r in rows)
  (OUT/"住宅IP列表.txt").write_text("".join(r["exit_ip"]+"\n" for r in residential),encoding="utf-8-sig")
  (OUT/"失败节点.txt").write_text("".join(f'{r["protocol"]}://{r["proxy_host"]}:{r["proxy_port"]} | {r["error"]}\n' for r in failed),encoding="utf-8-sig")
+ sstp_fields=["protocol","proxy_host","proxy_port","exit_ip","classification","country","country_code","isp","org","asn","error"]
+ with (OUT/"SSTP检测报告.csv").open("w",newline="",encoding="utf-8-sig") as f:
+  w=csv.DictWriter(f,fieldnames=sstp_fields); w.writeheader(); w.writerows({k:r.get(k,"") for k in sstp_fields} for r in rows if r["protocol"]=="sstp")
+ (OUT/"SSTP节点列表.txt").write_text("# 可用 SSTP 入口；不含认证信息。\n"+"".join(f'{r["proxy_host"]}:{r["proxy_port"]} | {r["country"] or "未知"} | {r["classification"]}\n' for r in working_sstp),encoding="utf-8-sig")
  # 含认证信息的 URI 仅保存到私有 Actions Artifact。
  (PRIVATE/"住宅代理上游.txt").write_text("".join(r["_uri"]+"\n" for r in residential),encoding="utf-8-sig")
  (PRIVATE/"Grok专用.txt").write_text("".join(x+"\n" for x in format_grok_lines(residential)),encoding="utf-8-sig")
+ # SSTP 公开池通常会被 Net.Coffee 标成 VPN/机房，不能混入住宅列表；单独输出可用 SSTP。
+ (PRIVATE/"SSTP可用列表.txt").write_text("# 可用 SSTP 上游；含认证信息，仅放入私有 Artifact。\n"+"".join(r["_uri"]+"\n" for r in working_sstp),encoding="utf-8")
+ (PRIVATE/"SSTP专用.txt").write_text("".join(x+"\n" for x in format_grok_lines(working_sstp)),encoding="utf-8")
  # 以每轮唯一出口 IP 计数，避免同一出口被多条代理重复放大；跨轮累计保留 ASN/企业出现频次。
  history_path=OUT/"isp_asn_history.json"
  try: history=json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {"asns":{},"companies":{}}
@@ -303,12 +384,38 @@ def write_reports(rows,total):
  history_path.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  asn_rank=sorted([{"asn":k,**v} for k,v in history["asns"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
  company_rank=sorted([{"company":k,**v} for k,v in history["companies"].items()],key=lambda x:(x.get("isp_count",0),x.get("count",0)),reverse=True)
- (OUT/"ISP优先级统计.json").write_text(json.dumps({"asns":asn_rank,"companies":company_rank},ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
- stats={"source":"CM-JieDian chain-proxy public pools","source_urls":SOURCES,"total_candidates":total,"tested":len(rows),"isp_confirmed_exits":len({r["exit_ip"] for r in rows if r.get("netcoffee_isp") and r.get("exit_ip")}),"residential_or_isp_candidates":len(residential),"failed":len(failed),"other_or_unconfirmed":len(rows)-len(residential)-len(failed),"netcoffee_queried_exits":len({r["exit_ip"] for r in rows if r.get("exit_ip")}),"netcoffee_successes":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response")}),"netcoffee_failures":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_error")}),"netcoffee_incomplete":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response") and r.get("netcoffee_data_complete") is not True}),"note":"家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。"}
- (OUT/"检测统计.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+ (OUT/"ISP优先级统计.json").write_text(json.dumps({"asns":asn_rank,"companies":company_rank},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ stats={
+  "source":"CM-JieDian chain-proxy public pools + high-probability upstreams",
+  "source_urls":SOURCES,
+  "upstream_urls":UPSTREAM_SOURCES,
+  "sstp_fallback_url":SSTP_FALLBACK_SOURCE,
+  "source_counts":source_stats.get("source_counts",{}),
+  "source_raw_counts":source_stats.get("source_raw_counts",{}),
+  "source_errors":source_stats.get("errors",{}),
+  "sstp_source_errors":{k:v for k,v in source_stats.get("errors",{}).items() if k in [CM_SSTP_SOURCE,SSTP_FALLBACK_SOURCE]},
+  "total_candidates":total,
+  "tested":len(rows),
+  "isp_confirmed_exits":len({r["exit_ip"] for r in rows if r.get("netcoffee_isp") and r.get("exit_ip")}),
+  "residential_or_isp_candidates":len(residential),
+  "failed":len(failed),
+  "other_or_unconfirmed":len(rows)-len(residential)-len(failed),
+  "sstp_candidates":sum(1 for r in rows if r["protocol"]=="sstp"),
+  "sstp_working":len(working_sstp),
+  "sstp_residential":sum(1 for r in working_sstp if r["classification"]=="家庭住宅IP"),
+  "cm_sstp_source_count":source_stats.get("cm_sstp_count",0),
+  "sstp_fallback_used":source_stats.get("sstp_fallback_used",False),
+  "sstp_fallback_count":source_stats.get("sstp_fallback_count",0),
+  "netcoffee_queried_exits":len({r["exit_ip"] for r in rows if r.get("exit_ip")}),
+  "netcoffee_successes":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response")}),
+  "netcoffee_failures":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_error")}),
+  "netcoffee_incomplete":len({r["exit_ip"] for r in rows if r.get("exit_ip") and r.get("netcoffee_valid_response") and r.get("netcoffee_data_complete") is not True}),
+  "note":"HTTP 源已移除；SOCKS5/HTTPS 增加高概率上游；SSTP 同时读取 CM 镜像与 VPN Gate 官方列表。家庭住宅IP必须同时满足 ISP/住宅网络类型、registry.native=true、数据完整且无机房/代理/移动标记。SSTP 公开池通常被标为 VPN/机房，单独输出可用 SSTP，不混入住宅清单。Net.Coffee 每个唯一出口 IP 查询一次。历史优先级按跨轮唯一出口 IP 统计。",
+ }
+ (OUT/"检测统计.json").write_text(json.dumps(stats,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 def main():
- try: nodes=fetch_sources()
+ try: nodes,source_stats=fetch_sources()
  except Exception as e: print(f"[错误] 读取链式代理池失败：{e}",flush=True); return 1
  if not nodes: print("[错误] 没有解析到支持的代理",flush=True); return 1
  print(f"[开始] {len(nodes)} 条候选，并发 {WORKERS}",flush=True); rows=[]
@@ -320,6 +427,6 @@ def main():
  # ppp0 为固定接口名，SSTP 逐条串行，防止隧道互相覆盖。
  for i,n in enumerate(sstp,1):
   r=check(n); rows.append(r); print(f'[SSTP {i}/{len(sstp)}] {n["host"]}:{n["port"]} -> {r["exit_ip"] or "失败"} / {r["classification"]}',flush=True)
- write_reports(rows,len(nodes)); print(f'[完成] 候选 {len(nodes)}，检测 {len(rows)}，疑似住宅 {sum(r["classification"] in ("家庭住宅IP",) for r in rows)}',flush=True); return 0
+ write_reports(rows,len(nodes),source_stats); print(f'[完成] 候选 {len(nodes)}，检测 {len(rows)}，疑似住宅 {sum(r["classification"] in ("家庭住宅IP",) for r in rows)}，可用SSTP {sum(1 for r in rows if r["protocol"]=="sstp" and r["exit_ip"] and r["classification"]!="检测失败")}',flush=True); return 0
 
 if __name__=="__main__": sys.exit(main())

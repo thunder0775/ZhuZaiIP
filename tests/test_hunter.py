@@ -1,4 +1,6 @@
+import json
 import sys
+import tempfile
 import unittest
 from unittest import mock
 from pathlib import Path
@@ -147,10 +149,158 @@ class ProxyPoolTests(unittest.TestCase):
         self.assertEqual(hunter.classify_error("SSLCertVerificationError: certificate verify failed"), "TLS证书验证失败")
         self.assertEqual(hunter.classify_error("Connection refused"), "连接被拒绝")
 
+    def test_parse_plain_proxy_list(self):
+        self.assertEqual(
+            hunter.parse_plain_proxy_list(
+                "1.2.3.4:1080\nsocks5://5.6.7.8:1080\n# comment\n",
+                "socks5",
+            ),
+            ["socks5://1.2.3.4:1080", "socks5://5.6.7.8:1080"],
+        )
+        self.assertEqual(
+            hunter.parse_plain_proxy_list(
+                "84.17.47.150:9002:The Netherlands\nhttps://1.2.3.4:443\n",
+                "https",
+            ),
+            ["https://84.17.47.150:9002", "https://1.2.3.4:443"],
+        )
+
     def test_pool_sources_are_chain_proxy_sources(self):
-        self.assertEqual(set(hunter.SOURCES), {"socks5", "http", "https", "sstp"})
-        self.assertTrue(hunter.SOURCES["sstp"].endswith("/vpngate"))
+        self.assertEqual(set(hunter.SOURCES), {"socks5", "https", "sstp"})
+        self.assertNotIn("http", hunter.SOURCES)
+        self.assertEqual(hunter.SOURCES["sstp"], hunter.CM_SSTP_SOURCE)
+        self.assertIn("proxifly", hunter.UPSTREAM_SOURCES["socks5"][0])
+        self.assertIn("hookzof", hunter.UPSTREAM_SOURCES["socks5"][1])
+        self.assertIn("hideip.me", hunter.UPSTREAM_SOURCES["https"][0])
+        self.assertIn("proxifly", hunter.UPSTREAM_SOURCES["https"][1])
+        self.assertEqual(hunter.UPSTREAM_SOURCES["sstp"], [hunter.SSTP_FALLBACK_SOURCE])
         self.assertNotIn("CM_JIEDIAN_SOURCE_URL", str(hunter.SOURCES))
+
+    def test_fetch_sources_combines_primary_and_upstreams(self):
+        sample = """
+        <table><tr><td><p><span>SSTP Hostname :<br /><b><span style='color: #006600;' >public-vpn-153.opengw.net</span></b></span></p></td></tr></table>
+        """
+        bodies = {
+            hunter.SOURCES["socks5"]: json.dumps([{"proxy": "socks5://1.1.1.1:1080"}]),
+            hunter.SOURCES["https"]: json.dumps([{"proxy": "https://4.4.4.4:443"}]),
+            hunter.SOURCES["sstp"]: "sstp://vpn:vpn@cm.example:443\n",
+            hunter.UPSTREAM_SOURCES["socks5"][0]: "2.2.2.2:1080\n",
+            hunter.UPSTREAM_SOURCES["socks5"][1]: "3.3.3.3:1080\n",
+            hunter.UPSTREAM_SOURCES["https"][0]: "5.5.5.5:443:The Netherlands\n",
+            hunter.UPSTREAM_SOURCES["https"][1]: "https://6.6.6.6:443\n",
+            hunter.SSTP_FALLBACK_SOURCE: sample,
+        }
+
+        with mock.patch.object(hunter, "fetch", side_effect=lambda url: bodies[url]):
+            nodes, stats = hunter.fetch_sources()
+
+        by_protocol = {}
+        for node in nodes:
+            by_protocol.setdefault(node["protocol"], []).append(node["host"])
+        self.assertEqual(by_protocol["socks5"], ["1.1.1.1", "2.2.2.2", "3.3.3.3"])
+        self.assertEqual(by_protocol["https"], ["4.4.4.4", "5.5.5.5", "6.6.6.6"])
+        self.assertEqual(by_protocol["sstp"], ["cm.example", "public-vpn-153.opengw.net"])
+        self.assertEqual(stats["source_counts"][hunter.UPSTREAM_SOURCES["socks5"][0]], 1)
+        self.assertEqual(stats["source_counts"][hunter.UPSTREAM_SOURCES["https"][0]], 1)
+        self.assertEqual(stats["source_raw_counts"][hunter.UPSTREAM_SOURCES["socks5"][0]], 1)
+        self.assertEqual(stats["source_raw_counts"][hunter.UPSTREAM_SOURCES["https"][0]], 1)
+        self.assertEqual(stats["sstp_fallback_count"], 1)
+        self.assertFalse(stats["sstp_fallback_used"])
+
+    def test_parse_vpngate_sstp_list(self):
+        html = """
+        <table>
+        <tr><td><img src='../images/flags/JP.png'></td>
+        <td><p><span>SSTP Hostname :<br /><b><span style='color: #006600;' >public-vpn-153.opengw.net</span></b></span></p></td></tr>
+        <tr><td><img src='../images/flags/KR.png'></td>
+        <td><p><span>SSTP Hostname :<br /><b><span style='color: #006600;' >vpn603234016.opengw.net:1768</span></b></span></p></td></tr>
+        <tr><td>no sstp here</td></tr>
+        </table>
+        """
+        self.assertEqual(
+            hunter.parse_vpngate_sstp(html),
+            [
+                "sstp://vpn:vpn@public-vpn-153.opengw.net:443",
+                "sstp://vpn:vpn@vpn603234016.opengw.net:1768",
+            ],
+        )
+
+    def test_sstp_source_falls_back_when_cm_list_is_empty(self):
+        sample = """
+        <table><tr><td><p><span>SSTP Hostname :<br /><b><span style='color: #006600;' >public-vpn-153.opengw.net</span></b></span></p></td></tr></table>
+        """
+
+        def fake_fetch(url):
+            if url == hunter.SOURCES["sstp"]:
+                return ""
+            if url == hunter.SSTP_FALLBACK_SOURCE:
+                return sample
+            return "[]"
+
+        with mock.patch.object(hunter, "fetch", side_effect=fake_fetch):
+            nodes, stats = hunter.fetch_sources()
+        sstp = [node for node in nodes if node["protocol"] == "sstp"]
+        self.assertEqual([node["host"] for node in sstp], ["public-vpn-153.opengw.net"])
+        self.assertTrue(stats["sstp_fallback_used"])
+        self.assertEqual(stats["cm_sstp_count"], 0)
+
+    def test_write_reports_keeps_working_sstp_outside_residential_filter(self):
+        row = {
+            "protocol": "sstp",
+            "proxy_host": "public-vpn-153.opengw.net",
+            "proxy_port": 443,
+            "exit_ip": "203.0.113.99",
+            "classification": "机房/代理",
+            "country": "Japan",
+            "country_code": "JP",
+            "isp": "Example ISP",
+            "org": "Example Org",
+            "asn": "AS64500",
+            "hosting": True,
+            "proxy_flag": True,
+            "error_class": "",
+            "netcoffee_isp": False,
+            "netcoffee_valid_response": True,
+            "netcoffee_data_complete": True,
+            "netcoffee_error": "",
+            "_uri": "sstp://vpn:vpn@public-vpn-153.opengw.net:443",
+        }
+        residential_row = {
+            "protocol": "http",
+            "proxy_host": "198.51.100.10",
+            "proxy_port": 8080,
+            "exit_ip": "203.0.113.10",
+            "classification": "家庭住宅IP",
+            "country": "United States",
+            "country_code": "US",
+            "isp": "Example Cable",
+            "org": "Example Cable",
+            "asn": "AS64501",
+            "netcoffee_isp": True,
+            "netcoffee_valid_response": True,
+            "netcoffee_data_complete": True,
+            "_uri": "http://198.51.100.10:8080",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "exports"
+            private = Path(td) / "private"
+            with mock.patch.object(hunter, "OUT", out), mock.patch.object(hunter, "PRIVATE", private):
+                hunter.write_reports(
+                    [row, residential_row],
+                    2,
+                    {"sstp_fallback_used": True, "cm_sstp_count": 0, "sstp_fallback_count": 1},
+                )
+            private_list = (private / "SSTP可用列表.txt").read_text(encoding="utf-8-sig")
+            self.assertIn(row["_uri"], private_list)
+            sstp_grok = (private / "SSTP专用.txt").read_text(encoding="utf-8-sig")
+            self.assertIn("#SP-443-日-Grok专用$" + row["_uri"], sstp_grok)
+            residential_grok = (private / "Grok专用.txt").read_text(encoding="utf-8-sig")
+            self.assertIn("#hp-8080-美-Grok专用$" + residential_row["_uri"], residential_grok)
+            self.assertNotIn("#SP-", residential_grok)
+            public_list = (out / "SSTP节点列表.txt").read_text(encoding="utf-8-sig")
+            self.assertNotIn("vpn:vpn", public_list)
+            stats = json.loads((out / "检测统计.json").read_text(encoding="utf-8"))
+            self.assertEqual(stats["sstp_working"], 1)
 
 
 if __name__ == "__main__":

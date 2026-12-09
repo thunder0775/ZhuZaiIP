@@ -130,7 +130,7 @@ def inspect_exit(ip):
  missing=root.get("missing") if isinstance(root.get("missing"),list) else []
  is_native=native is True or str(native).strip().lower() in ("true","1","yes","native")
  is_hosting=flags.get("datacenter") is True or ip_type in ("datacenter","vpn","tor")
- is_proxy=any(flags.get(k) is True for k in ("proxy","vpn","tor"))
+ is_proxy=ip_type=="proxy" or any(flags.get(k) is True for k in ("proxy","vpn","tor"))
  is_mobile=flags.get("mobile") is True or ip_type=="mobile"
  # 用户要求：ISP 运营商 + 原生 IP 才纳入家庭住宅候选；明确机房/代理/移动网段排除。
  isp_operator=(operator_type=="ISP" or ip_type in ("residential","isp"))

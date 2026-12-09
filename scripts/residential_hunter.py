@@ -135,7 +135,7 @@ def inspect_exit(ip):
  is_proxy=ip_type=="proxy" or any(flags.get(k) is True for k in ("proxy","vpn","tor"))
  is_mobile=flags.get("mobile") is True or ip_type=="mobile"
  # 用户要求：ISP 运营商 + 原生 IP 才纳入家庭住宅候选；明确机房/代理/移动网段排除。
- isp_operator=(operator_type=="ISP" or ip_type in ("residential","isp"))
+ isp_operator=(operator_type=="ISP" or (ip_type in ("residential","isp") and bool(network.get("isp") or operator.get("name"))))
  complete_ok=(data_complete is not False and not missing)
  if coffee_error:
   label="Net.Coffee查询失败"

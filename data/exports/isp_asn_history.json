@@ -8,15 +8,15 @@
       "org": "ECONECT TELECOM LTDA"
     },
     "AS53062": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "ACESSOLINE TELECOMUNICACOES LTDA",
       "org": "ACESSOLINE TELECOMUNICACOES LTDA"
     },
     "AS22884": {
-      "count": 3,
-      "isp_count": 3,
+      "count": 4,
+      "isp_count": 4,
       "last_seen": "2026-12-09",
       "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
       "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
@@ -162,8 +162,8 @@
       "org": "GramBangla Systems Limited, Internet Service Provider"
     },
     "AS26599": {
-      "count": 3,
-      "isp_count": 3,
+      "count": 4,
+      "isp_count": 4,
       "last_seen": "2026-12-09",
       "isp": "TELEFÔNICA BRASIL S.A",
       "org": "TELEFÔNICA BRASIL S.A"
@@ -281,29 +281,29 @@
       "org": "Cogent Communications, LLC"
     },
     "AS30844": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "Liquid Telecommunications Ltd",
       "org": "Liquid Telecommunications Operations Limited"
     },
     "AS63878": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "PT Victory Network Indonesia",
       "org": "PT Victory Network Indonesia"
     },
     "AS9050": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "Orange Romania S.A.",
       "org": "MNT-ARTELECOM-LIR"
     },
     "AS38235": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "ANGKOR DATA COMMUNICATION",
       "org": "MekongNet Hong Kong Reach and Availability"
@@ -316,8 +316,8 @@
       "org": "UCN CABLE NETWORK PVT. LTD."
     },
     "AS55836": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 9,
+      "isp_count": 9,
       "last_seen": "2026-12-09",
       "isp": "Reliance Jio Infocomm Limited",
       "org": "Reliance Jio Infocomm Limited"
@@ -330,8 +330,8 @@
       "org": "IP range for xDSL, IPTV, Fixed Phone service at HCMC"
     },
     "AS263035": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
       "org": "PORTAL QUEOPS TELECOMUNICACOES LTDA"
@@ -379,11 +379,11 @@
       "org": "TUX NET SERVIÇOS DE INFORMÁTICA LTDA"
     },
     "AS9198": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "JSC Kazakhtelecom",
-      "org": "ITSpace"
+      "org": "KGUSHKOLAIMSATPAEVA"
     },
     "AS45557": {
       "count": 2,
@@ -393,8 +393,8 @@
       "org": "Vietnam Technology and Telecommunication JSC"
     },
     "AS28573": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "Claro NXT Telecomunicacoes Ltda",
       "org": "Claro NXT Telecomunicacoes Ltda"
@@ -435,15 +435,15 @@
       "org": "OSAWI TELEKOMUNIKASYON TEKNOLOJI BILISIM HIZMETLERI VE TICARET LTD.STI"
     },
     "AS61002": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "Smart Solutions & Soft SRL",
       "org": "TEENTELECOM-16"
     },
     "AS135341": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "Orange Communication",
       "org": "Orange Communication"
@@ -482,6 +482,55 @@
       "last_seen": "2026-12-09",
       "isp": "LINQ TELECOMUNICACOES",
       "org": "LINQ TELECOMUNICACOES"
+    },
+    "AS36926": {
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-09",
+      "isp": "Airtel Networks Kenya Limited",
+      "org": "Airtel Networks Kenya Limited"
+    },
+    "AS4760": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "HKT Limited",
+      "org": "Hong Kong Telecommunications (HKT) Limited Mass Internet"
+    },
+    "AS27258": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "KAMO Electric Cooperative, Inc.",
+      "org": "Koehler Pro Wireless"
+    },
+    "AS10429": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "TELEFÔNICA BRASIL S.A",
+      "org": "TELEFÔNICA BRASIL S.A"
+    },
+    "AS208139": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "FOP Avator Myhaylo Mykolayovych",
+      "org": "\"Merlin-Telekom\" LLC"
+    },
+    "AS42610": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "OJSC National Cable Networks",
+      "org": "NCN-BBCUST"
+    },
+    "AS27884": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "CABLECOLOR S.A.",
+      "org": "UNITHEL"
     }
   },
   "companies": {
@@ -493,15 +542,15 @@
       "org": "ECONECT TELECOM LTDA"
     },
     "ACESSOLINE TELECOMUNICACOES LTDA": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "ACESSOLINE TELECOMUNICACOES LTDA",
       "org": "ACESSOLINE TELECOMUNICACOES LTDA"
     },
     "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.": {
-      "count": 3,
-      "isp_count": 3,
+      "count": 4,
+      "isp_count": 4,
       "last_seen": "2026-12-09",
       "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
       "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
@@ -647,8 +696,8 @@
       "org": "GramBangla Systems Limited, Internet Service Provider"
     },
     "TELEFÔNICA BRASIL S.A": {
-      "count": 3,
-      "isp_count": 3,
+      "count": 5,
+      "isp_count": 5,
       "last_seen": "2026-12-09",
       "isp": "TELEFÔNICA BRASIL S.A",
       "org": "TELEFÔNICA BRASIL S.A"
@@ -773,29 +822,29 @@
       "org": "IENTC S DE RL DE CV"
     },
     "Liquid Telecommunications Operations Limited": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "Liquid Telecommunications Ltd",
       "org": "Liquid Telecommunications Operations Limited"
     },
     "PT Victory Network Indonesia": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "PT Victory Network Indonesia",
       "org": "PT Victory Network Indonesia"
     },
     "MNT-ARTELECOM-LIR": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "Orange Romania S.A.",
       "org": "MNT-ARTELECOM-LIR"
     },
     "MekongNet Hong Kong Reach and Availability": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "ANGKOR DATA COMMUNICATION",
       "org": "MekongNet Hong Kong Reach and Availability"
@@ -808,8 +857,8 @@
       "org": "UCN CABLE NETWORK PVT. LTD."
     },
     "Reliance Jio Infocomm Limited": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 9,
+      "isp_count": 9,
       "last_seen": "2026-12-09",
       "isp": "Reliance Jio Infocomm Limited",
       "org": "Reliance Jio Infocomm Limited"
@@ -822,8 +871,8 @@
       "org": "IP range for xDSL, IPTV, Fixed Phone service at HCMC"
     },
     "PORTAL QUEOPS TELECOMUNICACOES LTDA": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
       "org": "PORTAL QUEOPS TELECOMUNICACOES LTDA"
@@ -899,8 +948,8 @@
       "org": "Vietnam Technology and Telecommunication JSC"
     },
     "Claro NXT Telecomunicacoes Ltda": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "Claro NXT Telecomunicacoes Ltda",
       "org": "Claro NXT Telecomunicacoes Ltda"
@@ -934,15 +983,15 @@
       "org": "OSAWI TELEKOMUNIKASYON TEKNOLOJI BILISIM HIZMETLERI VE TICARET LTD.STI"
     },
     "TEENTELECOM-16": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "Smart Solutions & Soft SRL",
       "org": "TEENTELECOM-16"
     },
     "Orange Communication": {
-      "count": 1,
-      "isp_count": 1,
+      "count": 2,
+      "isp_count": 2,
       "last_seen": "2026-12-09",
       "isp": "Orange Communication",
       "org": "Orange Communication"
@@ -981,7 +1030,56 @@
       "last_seen": "2026-12-09",
       "isp": "LINQ TELECOMUNICACOES",
       "org": "LINQ TELECOMUNICACOES"
+    },
+    "Airtel Networks Kenya Limited": {
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-09",
+      "isp": "Airtel Networks Kenya Limited",
+      "org": "Airtel Networks Kenya Limited"
+    },
+    "KGUSHKOLAIMSATPAEVA": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "JSC Kazakhtelecom",
+      "org": "KGUSHKOLAIMSATPAEVA"
+    },
+    "Hong Kong Telecommunications (HKT) Limited Mass Internet": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "HKT Limited",
+      "org": "Hong Kong Telecommunications (HKT) Limited Mass Internet"
+    },
+    "Koehler Pro Wireless": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "KAMO Electric Cooperative, Inc.",
+      "org": "Koehler Pro Wireless"
+    },
+    "\"Merlin-Telekom\" LLC": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "FOP Avator Myhaylo Mykolayovych",
+      "org": "\"Merlin-Telekom\" LLC"
+    },
+    "NCN-BBCUST": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "OJSC National Cable Networks",
+      "org": "NCN-BBCUST"
+    },
+    "UNITHEL": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-09",
+      "isp": "CABLECOLOR S.A.",
+      "org": "UNITHEL"
     }
   },
-  "updated_at": "2026-12-09T06:01:37Z"
+  "updated_at": "2026-12-09T21:23:35Z"
 }

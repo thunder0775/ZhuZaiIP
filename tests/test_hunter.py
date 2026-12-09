@@ -1,5 +1,6 @@
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -82,6 +83,45 @@ class ProxyPoolTests(unittest.TestCase):
         self.assertEqual(fields["isp"], "Google LLC")
         self.assertEqual(fields["iptype"], "ISP")
         self.assertEqual(fields["trustscore"], 96)
+
+
+    def test_netcoffee_native_residential_classification(self):
+        payload = {
+            "ip": "203.0.113.10",
+            "location": {"country": "United States", "country_code": "US"},
+            "network": {"asn": "AS7922", "isp": "Comcast Cable", "org": "Comcast"},
+            "type": "residential",
+            "flags": {"proxy": False, "vpn": False, "tor": False, "datacenter": False, "mobile": False},
+            "registry": {"native": True, "operator": {"asn": "AS7922", "name": "Comcast Cable"}},
+            "score": 92, "sources": 3, "data_complete": True, "missing": []
+        }
+        with mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
+            hunter._cache.clear()
+            result = hunter.inspect_exit("203.0.113.10")
+        self.assertEqual(result["classification"], "家庭住宅IP")
+        self.assertTrue(result["netcoffee_native"])
+
+    def test_netcoffee_non_native_not_residential(self):
+        payload = {
+            "type": "residential", "flags": {},
+            "registry": {"native": False},
+            "data_complete": True, "missing": []
+        }
+        with unittest.mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
+            hunter._cache.clear()
+            result = hunter.inspect_exit("203.0.113.11")
+        self.assertNotEqual(result["classification"], "家庭住宅IP")
+
+    def test_netcoffee_datacenter_and_proxy_are_excluded(self):
+        for ip, payload in (
+            ("203.0.113.12", {"type": "datacenter", "flags": {"datacenter": True}, "registry": {"native": True}, "data_complete": True}),
+            ("203.0.113.13", {"type": "proxy", "flags": {"proxy": True}, "registry": {"native": True}, "data_complete": True}),
+        ):
+            with self.subTest(ip=ip):
+                with unittest.mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
+                    hunter._cache.clear()
+                    result = hunter.inspect_exit(ip)
+                self.assertNotEqual(result["classification"], "家庭住宅IP")
 
     def test_pool_sources_are_chain_proxy_sources(self):
         self.assertEqual(set(hunter.SOURCES), {"socks5", "http", "https", "sstp"})

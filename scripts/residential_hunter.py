@@ -109,34 +109,35 @@ def inspect_exit(ip):
  payload,coffee_error=_netcoffee_request(ip)
  root=_obj(payload.get("data")) or _obj(payload)
  location=_obj(root.get("location"))
- network=_obj(root.get("network"))
  registry=_obj(root.get("registry"))
  operator=_obj(registry.get("operator"))
  flags=_obj(root.get("flags"))
  if not payload and not coffee_error: coffee_error="Net.Coffee 返回空响应"
- if payload and not any(k in root for k in ("ip","type","location","network","registry")):
+ if payload and not any(k in root for k in ("ip","type","registry","flags")):
   coffee_error="Net.Coffee 响应缺少 IP 情报字段"
 
- # 新版 API 字段按官方结构读取；保留原始 JSON 便于逐条核验。
- country=str(location.get("country") or "")
- country_code=str(location.get("country_code") or "").upper()
- isp=str(network.get("isp") or network.get("as_name") or "")
- org=str(network.get("org") or operator.get("name") or registry.get("holder") or "")
- asn=str(network.get("asn") or operator.get("asn") or "")
+ # 按 Net.Coffee 官方 /api/v1/ip/{ip} 响应结构读取。
+ country=str(location.get("country") or root.get("country") or registry.get("country") or "")
+ country_code=str(location.get("country_code") or root.get("country_code") or registry.get("country") or "").upper()
+ isp=str(operator.get("name") or root.get("isp") or "")
+ org=str(registry.get("holder") or registry.get("net_name") or root.get("org") or isp)
+ asn=str(operator.get("asn") or root.get("asn") or "")
  if asn and not asn.upper().startswith("AS"): asn="AS"+asn
  ip_type=str(root.get("type") or "").strip().lower()
- operator_type=str(network.get("operator_type") or operator.get("type") or root.get("operator_type") or "").strip().upper()
+ # 官方 schema 没有独立 operator_type 字段；住宅类型且有实际广播 ASN/运营商名称，
+ # 才将运营商类型归一化为 ISP，避免依赖不存在的 network.operator_type。
+ operator_type="ISP" if ip_type=="residential" and (operator.get("asn") or operator.get("name")) else ""
  native=registry.get("native")
  score=root.get("score")
  data_complete=root.get("data_complete")
  missing=root.get("missing") if isinstance(root.get("missing"),list) else []
- is_native=native is True or str(native).strip().lower() in ("true","1","yes","native","原生","原生ip") or "native" in str(native).lower() or "原生" in str(native)
- is_hosting=flags.get("datacenter") is True or ip_type in ("datacenter","vpn","tor")
- is_proxy=ip_type=="proxy" or any(flags.get(k) is True for k in ("proxy","vpn","tor"))
+ is_native=native is True
+ is_hosting=flags.get("datacenter") is True or ip_type=="datacenter"
+ is_proxy=ip_type in ("proxy","vpn","tor") or any(flags.get(k) is True for k in ("proxy","vpn","tor"))
  is_mobile=flags.get("mobile") is True or ip_type=="mobile"
- # 用户要求：ISP 运营商 + 原生 IP 才纳入家庭住宅候选；明确机房/代理/移动网段排除。
- isp_operator=(operator_type=="ISP" or (ip_type in ("residential","isp") and bool(network.get("isp") or operator.get("name"))))
- complete_ok=(data_complete is True and not missing)
+ isp_operator=(operator_type=="ISP")
+ complete_ok=(data_complete is True and not missing and bool(payload))
+ # 用户规则：ISP 运营商 + 原生 IP；并且数据完整、无机房/代理/VPN/Tor/移动标记。
  if coffee_error:
   label="Net.Coffee查询失败"
  elif is_hosting or is_proxy:
@@ -156,7 +157,8 @@ def inspect_exit(ip):
   "isp":isp,"org":org,"asn":asn,"hosting":is_hosting,"proxy":is_proxy,
   "netcoffee_type":ip_type,"netcoffee_operator_type":operator_type,
   "netcoffee_native":native,"netcoffee_score":score,"netcoffee_sources":root.get("sources",""),
-  "netcoffee_data_complete":data_complete,"netcoffee_valid_response":not bool(coffee_error),"netcoffee_missing":json.dumps(missing,ensure_ascii=False),
+  "netcoffee_data_complete":data_complete,"netcoffee_valid_response":not bool(coffee_error),
+  "netcoffee_missing":json.dumps(missing,ensure_ascii=False),
   "netcoffee_isp":isp_operator,"netcoffee_trust_score":score,"netcoffee_error":coffee_error,
   "netcoffee_geo":payload,"netcoffee_iprisk":{}}
  with _lock: _cache[ip]=result

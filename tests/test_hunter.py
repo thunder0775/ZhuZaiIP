@@ -86,43 +86,61 @@ class ProxyPoolTests(unittest.TestCase):
 
 
     def test_netcoffee_native_residential_classification(self):
+        # 官方示例结构：type=residential、registry.native=true、registry.operator。
         payload = {
             "ip": "203.0.113.10",
-            "location": {"country": "United States", "country_code": "US"},
-            "network": {"asn": "AS7922", "isp": "Comcast Cable", "org": "Comcast"},
             "type": "residential",
             "flags": {"proxy": False, "vpn": False, "tor": False, "datacenter": False, "mobile": False},
-            "registry": {"native": True, "operator": {"asn": "AS7922", "name": "Comcast Cable"}},
+            "registry": {
+                "country": "US", "native": True, "leased": False,
+                "holder": "Comcast Cable Communications, LLC",
+                "operator": {"asn": "AS7922", "name": "Comcast Cable Communications, LLC", "country": "US"}
+            },
             "score": 92, "sources": 3, "data_complete": True, "missing": []
         }
         with mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
             hunter._cache.clear()
             result = hunter.inspect_exit("203.0.113.10")
         self.assertEqual(result["classification"], "家庭住宅IP")
+        self.assertEqual(result["netcoffee_operator_type"], "ISP")
         self.assertTrue(result["netcoffee_native"])
+        self.assertEqual(result["asn"], "AS7922")
 
     def test_netcoffee_non_native_not_residential(self):
         payload = {
             "type": "residential", "flags": {},
-            "registry": {"native": False},
+            "registry": {"native": False, "operator": {"asn": "AS7922", "name": "Comcast"}},
             "data_complete": True, "missing": []
         }
-        with unittest.mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
+        with mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
             hunter._cache.clear()
             result = hunter.inspect_exit("203.0.113.11")
         self.assertNotEqual(result["classification"], "家庭住宅IP")
+        self.assertEqual(result["classification"], "非原生ISP")
 
-    def test_netcoffee_datacenter_and_proxy_are_excluded(self):
-        for ip, payload in (
-            ("203.0.113.12", {"type": "datacenter", "flags": {"datacenter": True}, "registry": {"native": True}, "data_complete": True}),
-            ("203.0.113.13", {"type": "proxy", "flags": {"proxy": True}, "registry": {"native": True}, "data_complete": True}),
-        ):
+    def test_netcoffee_datacenter_proxy_mobile_excluded(self):
+        cases = (
+            ("203.0.113.12", {"type": "datacenter", "flags": {"datacenter": True}, "registry": {"native": True}, "data_complete": True}, "机房/代理"),
+            ("203.0.113.13", {"type": "proxy", "flags": {"proxy": True}, "registry": {"native": True}, "data_complete": True}, "机房/代理"),
+            ("203.0.113.14", {"type": "mobile", "flags": {"mobile": True}, "registry": {"native": True}, "data_complete": True}, "移动运营商"),
+        )
+        for ip, payload, expected in cases:
             with self.subTest(ip=ip):
-                with unittest.mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
+                with mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
                     hunter._cache.clear()
                     result = hunter.inspect_exit(ip)
-                self.assertNotEqual(result["classification"], "家庭住宅IP")
+                self.assertEqual(result["classification"], expected)
 
+    def test_netcoffee_incomplete_response_not_residential(self):
+        payload = {
+            "type": "residential", "flags": {},
+            "registry": {"native": True, "operator": {"asn": "AS7922", "name": "Comcast"}},
+            "data_complete": False, "missing": ["registry"]
+        }
+        with mock.patch.object(hunter, "_netcoffee_request", return_value=(payload, "")):
+            hunter._cache.clear()
+            result = hunter.inspect_exit("203.0.113.15")
+        self.assertEqual(result["classification"], "数据不完整")
 
     def test_proxy_error_classification(self):
         self.assertEqual(hunter.classify_error("ConnectTimeoutError: timed out"), "连接超时")

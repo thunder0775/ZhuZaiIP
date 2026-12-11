@@ -2,9 +2,9 @@
   "asns": [
     {
       "asn": "AS55836",
-      "count": 17,
-      "isp_count": 17,
-      "last_seen": "2026-12-10",
+      "count": 27,
+      "isp_count": 27,
+      "last_seen": "2026-12-11",
       "isp": "Reliance Jio Infocomm Limited",
       "org": "Reliance Jio Infocomm Limited"
     },
@@ -33,6 +33,30 @@
       "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
     },
     {
+      "asn": "AS22773",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-11",
+      "isp": "Cox Communications, LLC",
+      "org": "Cox Communications, LLC"
+    },
+    {
+      "asn": "AS263035",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-11",
+      "isp": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
+      "org": "PORTAL QUEOPS TELECOMUNICACOES LTDA"
+    },
+    {
+      "asn": "AS36926",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-11",
+      "isp": "Airtel Networks Kenya Limited",
+      "org": "Airtel Networks Kenya Limited"
+    },
+    {
       "asn": "AS263995",
       "count": 4,
       "isp_count": 4,
@@ -57,28 +81,12 @@
       "org": "PT TELKOM INDONESIA Menara Multimedia Lt.7 Jl. Kebon sirih No.12 JAKARTA"
     },
     {
-      "asn": "AS22773",
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-10",
-      "isp": "Cox Communications, LLC",
-      "org": "Cox Communications"
-    },
-    {
       "asn": "AS12389",
       "count": 4,
       "isp_count": 4,
       "last_seen": "2026-12-10",
       "isp": "PJSC Rostelecom",
       "org": "POL-PPPOE-NET-UNL"
-    },
-    {
-      "asn": "AS263035",
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-10",
-      "isp": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
-      "org": "PORTAL QUEOPS TELECOMUNICACOES LTDA"
     },
     {
       "asn": "AS61002",
@@ -89,20 +97,20 @@
       "org": "TEENTELECOM-16"
     },
     {
-      "asn": "AS36926",
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-10",
-      "isp": "Airtel Networks Kenya Limited",
-      "org": "Airtel Networks Kenya Limited"
-    },
-    {
       "asn": "AS53062",
       "count": 3,
       "isp_count": 3,
       "last_seen": "2026-12-09",
       "isp": "ACESSOLINE TELECOMUNICACOES LTDA",
       "org": "ACESSOLINE TELECOMUNICACOES LTDA"
+    },
+    {
+      "asn": "AS20632",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "PJSC MegaFon",
+      "org": "PJSC MegaFon"
     },
     {
       "asn": "AS28840",
@@ -129,6 +137,22 @@
       "org": "PT Victory Network Indonesia"
     },
     {
+      "asn": "AS9050",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "Orange Romania S.A.",
+      "org": "SMART-ENCRYPTED-1"
+    },
+    {
+      "asn": "AS38235",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "ANGKOR DATA COMMUNICATION",
+      "org": "MekongNet Hong Kong Reach and Availability"
+    },
+    {
       "asn": "AS8708",
       "count": 3,
       "isp_count": 3,
@@ -137,12 +161,44 @@
       "org": "RO-RCS-RDS"
     },
     {
+      "asn": "AS9198",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "JSC Kazakhtelecom",
+      "org": "ITSpace"
+    },
+    {
+      "asn": "AS262996",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "MEGAMINAS TELECOMUNICACOES LTDA",
+      "org": "MEGAMINAS TELECOMUNICACOES LTDA"
+    },
+    {
+      "asn": "AS135341",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "Orange Communication",
+      "org": "Orange Communication"
+    },
+    {
       "asn": "AS14593",
       "count": 3,
       "isp_count": 3,
       "last_seen": "2026-12-10",
       "isp": "Space Exploration Technologies Corporation",
       "org": "SpaceX Services, Inc."
+    },
+    {
+      "asn": "AS328490",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "Unwired Communications Limited",
+      "org": "Unwired Communications Limited"
     },
     {
       "asn": "AS4515",
@@ -209,14 +265,6 @@
       "org": "KHARKOV-MAXNET-N7"
     },
     {
-      "asn": "AS20632",
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "PJSC MegaFon",
-      "org": "PJSC MegaFon"
-    },
-    {
       "asn": "AS272992",
       "count": 2,
       "isp_count": 2,
@@ -241,28 +289,12 @@
       "org": "Cogent Communications, LLC"
     },
     {
-      "asn": "AS9050",
+      "asn": "AS18403",
       "count": 2,
       "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "Orange Romania S.A.",
-      "org": "MNT-ARTELECOM-LIR"
-    },
-    {
-      "asn": "AS38235",
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "ANGKOR DATA COMMUNICATION",
-      "org": "MekongNet Hong Kong Reach and Availability"
-    },
-    {
-      "asn": "AS9198",
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "JSC Kazakhtelecom",
-      "org": "KGUSHKOLAIMSATPAEVA"
+      "last_seen": "2026-12-11",
+      "isp": "FPT Telecom Company",
+      "org": "IP range for xDSL, IPTV, Fixed Phone service at HCMC"
     },
     {
       "asn": "AS45557",
@@ -289,28 +321,60 @@
       "org": "Giga for Telecommunication and Technology Limited"
     },
     {
-      "asn": "AS262996",
+      "asn": "AS33363",
       "count": 2,
       "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "MEGAMINAS TELECOMUNICACOES LTDA",
-      "org": "MEGAMINAS TELECOMUNICACOES LTDA"
+      "last_seen": "2026-12-11",
+      "isp": "Charter Communications, Inc",
+      "org": "Charter Communications LLC"
     },
     {
-      "asn": "AS135341",
+      "asn": "AS8151",
       "count": 2,
       "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "Orange Communication",
-      "org": "Orange Communication"
+      "last_seen": "2026-12-11",
+      "isp": "Uninet S.A. de C.V.",
+      "org": "Uninet S.A. de C.V."
     },
     {
-      "asn": "AS328490",
+      "asn": "AS209825",
       "count": 2,
       "isp_count": 2,
-      "last_seen": "2026-12-10",
-      "isp": "Unwired Communications Limited",
-      "org": "Unwired Communications Limited"
+      "last_seen": "2026-12-11",
+      "isp": "IBNET ISP AS",
+      "org": "mnt-ua-ibnet-1"
+    },
+    {
+      "asn": "AS137967",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-11",
+      "isp": "Digicon Telecommunication Ltd",
+      "org": "Nahid Internet Services"
+    },
+    {
+      "asn": "AS139841",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-11",
+      "isp": "STAR COMMUNICATION",
+      "org": "STAR COMMUNICATION"
+    },
+    {
+      "asn": "AS9931",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-11",
+      "isp": "National Telecom Public Company Limited",
+      "org": "National Telecom Public Company Limited"
+    },
+    {
+      "asn": "AS34661",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-11",
+      "isp": "BREEZE NETWORK",
+      "org": "BRIZ"
     },
     {
       "asn": "AS4775",
@@ -465,14 +529,6 @@
       "org": "UCN CABLE NETWORK PVT. LTD."
     },
     {
-      "asn": "AS18403",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "FPT Telecom Company",
-      "org": "IP range for xDSL, IPTV, Fixed Phone service at HCMC"
-    },
-    {
       "asn": "AS270755",
       "count": 1,
       "isp_count": 1,
@@ -519,14 +575,6 @@
       "last_seen": "2026-12-09",
       "isp": "WAVE FIBER Sp. z.o.o.",
       "org": "wave-net"
-    },
-    {
-      "asn": "AS33363",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "Charter Communications, Inc",
-      "org": "Charter Communications LLC"
     },
     {
       "asn": "AS215145",
@@ -625,14 +673,6 @@
       "org": "UNITHEL"
     },
     {
-      "asn": "AS8151",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "Uninet S.A. de C.V.",
-      "org": "Uninet S.A. de C.V."
-    },
-    {
       "asn": "AS5483",
       "count": 1,
       "isp_count": 1,
@@ -647,46 +687,6 @@
       "last_seen": "2026-12-10",
       "isp": "CHINANET BACKBONE",
       "org": "CHINANET Liaoning province network"
-    },
-    {
-      "asn": "AS209825",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "IBNET ISP AS",
-      "org": "mnt-ua-ibnet-1"
-    },
-    {
-      "asn": "AS137967",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "Digicon Telecommunication Ltd",
-      "org": "Nahid Internet Services"
-    },
-    {
-      "asn": "AS139841",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "STAR COMMUNICATION",
-      "org": "STAR COMMUNICATION"
-    },
-    {
-      "asn": "AS9931",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "National Telecom Public Company Limited",
-      "org": "National Telecom Public Company Limited"
-    },
-    {
-      "asn": "AS34661",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "BREEZE NETWORK",
-      "org": "BRIZ"
     },
     {
       "asn": "AS150958",
@@ -711,14 +711,94 @@
       "last_seen": "2026-12-10",
       "isp": "JSC Kazakhtelecom",
       "org": "KOBACKBONE"
+    },
+    {
+      "asn": "AS267991",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "TURBO NETWORK SERV DE COMUN E MULTIMIDIA",
+      "org": "TURBO NETWORK SERV DE COMUN E MULTIMIDIA"
+    },
+    {
+      "asn": "AS13489",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "UNE EPM TELECOMUNICACIONES S.A.",
+      "org": "Colombia Móvil"
+    },
+    {
+      "asn": "AS50648",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "PE UAinet",
+      "org": "PE UAinet"
+    },
+    {
+      "asn": "AS12975",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "PALTEL Autonomous System",
+      "org": "PALTEL-MNTNER"
+    },
+    {
+      "asn": "AS6830",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "Liberty Global Europe Holding B.V.",
+      "org": "MNT-LGI"
+    },
+    {
+      "asn": "AS136873",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "MEGADATA-ISP",
+      "org": "CV Sampurno"
+    },
+    {
+      "asn": "AS28186",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "ITS TELECOMUNICACOES LTDA",
+      "org": "ITS TELECOMUNICACOES LTDA"
+    },
+    {
+      "asn": "AS61735",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "RIX INTERNET LTDA",
+      "org": "RIX INTERNET LTDA"
+    },
+    {
+      "asn": "AS18881",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "TELEFÔNICA BRASIL S.A",
+      "org": "TELEFÔNICA BRASIL S.A"
+    },
+    {
+      "asn": "AS21246",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "IPKO Telecommunications LLC",
+      "org": "MNT-IPKO-NOC"
     }
   ],
   "companies": [
     {
       "company": "Reliance Jio Infocomm Limited",
-      "count": 17,
-      "isp_count": 17,
-      "last_seen": "2026-12-10",
+      "count": 27,
+      "isp_count": 27,
+      "last_seen": "2026-12-11",
       "isp": "Reliance Jio Infocomm Limited",
       "org": "Reliance Jio Infocomm Limited"
     },
@@ -732,9 +812,9 @@
     },
     {
       "company": "TELEFÔNICA BRASIL S.A",
-      "count": 7,
-      "isp_count": 7,
-      "last_seen": "2026-12-10",
+      "count": 8,
+      "isp_count": 8,
+      "last_seen": "2026-12-11",
       "isp": "TELEFÔNICA BRASIL S.A",
       "org": "TELEFÔNICA BRASIL S.A"
     },
@@ -745,6 +825,22 @@
       "last_seen": "2026-12-10",
       "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
       "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
+    },
+    {
+      "company": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-11",
+      "isp": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
+      "org": "PORTAL QUEOPS TELECOMUNICACOES LTDA"
+    },
+    {
+      "company": "Airtel Networks Kenya Limited",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-11",
+      "isp": "Airtel Networks Kenya Limited",
+      "org": "Airtel Networks Kenya Limited"
     },
     {
       "company": "ECONECT TELECOM LTDA",
@@ -771,28 +867,12 @@
       "org": "POL-PPPOE-NET-UNL"
     },
     {
-      "company": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-10",
-      "isp": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
-      "org": "PORTAL QUEOPS TELECOMUNICACOES LTDA"
-    },
-    {
       "company": "TEENTELECOM-16",
       "count": 4,
       "isp_count": 4,
       "last_seen": "2026-12-10",
       "isp": "Smart Solutions & Soft SRL",
       "org": "TEENTELECOM-16"
-    },
-    {
-      "company": "Airtel Networks Kenya Limited",
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-10",
-      "isp": "Airtel Networks Kenya Limited",
-      "org": "Airtel Networks Kenya Limited"
     },
     {
       "company": "ACESSOLINE TELECOMUNICACOES LTDA",
@@ -809,6 +889,14 @@
       "last_seen": "2026-12-09",
       "isp": "PT Telekomunikasi Indonesia",
       "org": "PT TELKOM INDONESIA"
+    },
+    {
+      "company": "PJSC MegaFon",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "PJSC MegaFon",
+      "org": "PJSC MegaFon"
     },
     {
       "company": "TATARBROADBANDNETS",
@@ -843,6 +931,22 @@
       "org": "PT Victory Network Indonesia"
     },
     {
+      "company": "MekongNet Hong Kong Reach and Availability",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "ANGKOR DATA COMMUNICATION",
+      "org": "MekongNet Hong Kong Reach and Availability"
+    },
+    {
+      "company": "Charter Communications LLC",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "Charter Communications, Inc",
+      "org": "Charter Communications LLC"
+    },
+    {
       "company": "Cox Communications",
       "count": 3,
       "isp_count": 3,
@@ -851,12 +955,36 @@
       "org": "Cox Communications"
     },
     {
+      "company": "MEGAMINAS TELECOMUNICACOES LTDA",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "MEGAMINAS TELECOMUNICACOES LTDA",
+      "org": "MEGAMINAS TELECOMUNICACOES LTDA"
+    },
+    {
+      "company": "Orange Communication",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "Orange Communication",
+      "org": "Orange Communication"
+    },
+    {
       "company": "SpaceX Services, Inc.",
       "count": 3,
       "isp_count": 3,
       "last_seen": "2026-12-10",
       "isp": "Space Exploration Technologies Corporation",
       "org": "SpaceX Services, Inc."
+    },
+    {
+      "company": "Unwired Communications Limited",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-11",
+      "isp": "Unwired Communications Limited",
+      "org": "Unwired Communications Limited"
     },
     {
       "company": "PCCW IMS Ltd (PCCW Business Internet Access)",
@@ -923,14 +1051,6 @@
       "org": "KHARKOV-MAXNET-N7"
     },
     {
-      "company": "PJSC MegaFon",
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "PJSC MegaFon",
-      "org": "PJSC MegaFon"
-    },
-    {
       "company": "CABLE & TV YOPAL S.A.S (INTERNET INALÁMBRICO)",
       "count": 2,
       "isp_count": 2,
@@ -947,20 +1067,12 @@
       "org": "MNT-ARTELECOM-LIR"
     },
     {
-      "company": "MekongNet Hong Kong Reach and Availability",
+      "company": "IP range for xDSL, IPTV, Fixed Phone service at HCMC",
       "count": 2,
       "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "ANGKOR DATA COMMUNICATION",
-      "org": "MekongNet Hong Kong Reach and Availability"
-    },
-    {
-      "company": "Charter Communications LLC",
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "Charter Communications, Inc",
-      "org": "Charter Communications LLC"
+      "last_seen": "2026-12-11",
+      "isp": "FPT Telecom Company",
+      "org": "IP range for xDSL, IPTV, Fixed Phone service at HCMC"
     },
     {
       "company": "RO-RCS-RDS",
@@ -969,6 +1081,14 @@
       "last_seen": "2026-12-09",
       "isp": "RCS & RDS",
       "org": "RO-RCS-RDS"
+    },
+    {
+      "company": "ITSpace",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-11",
+      "isp": "JSC Kazakhtelecom",
+      "org": "ITSpace"
     },
     {
       "company": "Vietnam Technology and Telecommunication JSC",
@@ -995,28 +1115,52 @@
       "org": "Giga for Telecommunication and Technology Limited"
     },
     {
-      "company": "MEGAMINAS TELECOMUNICACOES LTDA",
+      "company": "Uninet S.A. de C.V.",
       "count": 2,
       "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "MEGAMINAS TELECOMUNICACOES LTDA",
-      "org": "MEGAMINAS TELECOMUNICACOES LTDA"
+      "last_seen": "2026-12-11",
+      "isp": "Uninet S.A. de C.V.",
+      "org": "Uninet S.A. de C.V."
     },
     {
-      "company": "Orange Communication",
+      "company": "mnt-ua-ibnet-1",
       "count": 2,
       "isp_count": 2,
-      "last_seen": "2026-12-09",
-      "isp": "Orange Communication",
-      "org": "Orange Communication"
+      "last_seen": "2026-12-11",
+      "isp": "IBNET ISP AS",
+      "org": "mnt-ua-ibnet-1"
     },
     {
-      "company": "Unwired Communications Limited",
+      "company": "Nahid Internet Services",
       "count": 2,
       "isp_count": 2,
-      "last_seen": "2026-12-10",
-      "isp": "Unwired Communications Limited",
-      "org": "Unwired Communications Limited"
+      "last_seen": "2026-12-11",
+      "isp": "Digicon Telecommunication Ltd",
+      "org": "Nahid Internet Services"
+    },
+    {
+      "company": "STAR COMMUNICATION",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-11",
+      "isp": "STAR COMMUNICATION",
+      "org": "STAR COMMUNICATION"
+    },
+    {
+      "company": "National Telecom Public Company Limited",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-11",
+      "isp": "National Telecom Public Company Limited",
+      "org": "National Telecom Public Company Limited"
+    },
+    {
+      "company": "BRIZ",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-11",
+      "isp": "BREEZE NETWORK",
+      "org": "BRIZ"
     },
     {
       "company": "GBB-MAKATI-IP-POOL",
@@ -1195,14 +1339,6 @@
       "org": "UCN CABLE NETWORK PVT. LTD."
     },
     {
-      "company": "IP range for xDSL, IPTV, Fixed Phone service at HCMC",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "FPT Telecom Company",
-      "org": "IP range for xDSL, IPTV, Fixed Phone service at HCMC"
-    },
-    {
       "company": "BLIX TELECOMUNICAÇOES LTDA",
       "count": 1,
       "isp_count": 1,
@@ -1241,14 +1377,6 @@
       "last_seen": "2026-12-09",
       "isp": "TUX NET SERVIÇOS DE INFORMÁTICA LTDA",
       "org": "TUX NET SERVIÇOS DE INFORMÁTICA LTDA"
-    },
-    {
-      "company": "ITSpace",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-09",
-      "isp": "JSC Kazakhtelecom",
-      "org": "ITSpace"
     },
     {
       "company": "wave-net",
@@ -1355,14 +1483,6 @@
       "org": "UNITHEL"
     },
     {
-      "company": "Uninet S.A. de C.V.",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "Uninet S.A. de C.V.",
-      "org": "Uninet S.A. de C.V."
-    },
-    {
       "company": "MT-BROADBAND-DYNAMIC-DSL",
       "count": 1,
       "isp_count": 1,
@@ -1377,46 +1497,6 @@
       "last_seen": "2026-12-10",
       "isp": "CHINANET BACKBONE",
       "org": "CHINANET Liaoning province network"
-    },
-    {
-      "company": "mnt-ua-ibnet-1",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "IBNET ISP AS",
-      "org": "mnt-ua-ibnet-1"
-    },
-    {
-      "company": "Nahid Internet Services",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "Digicon Telecommunication Ltd",
-      "org": "Nahid Internet Services"
-    },
-    {
-      "company": "STAR COMMUNICATION",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "STAR COMMUNICATION",
-      "org": "STAR COMMUNICATION"
-    },
-    {
-      "company": "National Telecom Public Company Limited",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "National Telecom Public Company Limited",
-      "org": "National Telecom Public Company Limited"
-    },
-    {
-      "company": "BRIZ",
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
-      "isp": "BREEZE NETWORK",
-      "org": "BRIZ"
     },
     {
       "company": "PT Fiber Data Nusantara",
@@ -1441,6 +1521,94 @@
       "last_seen": "2026-12-10",
       "isp": "JSC Kazakhtelecom",
       "org": "KOBACKBONE"
+    },
+    {
+      "company": "TURBO NETWORK SERV DE COMUN E MULTIMIDIA",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "TURBO NETWORK SERV DE COMUN E MULTIMIDIA",
+      "org": "TURBO NETWORK SERV DE COMUN E MULTIMIDIA"
+    },
+    {
+      "company": "Colombia Móvil",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "UNE EPM TELECOMUNICACIONES S.A.",
+      "org": "Colombia Móvil"
+    },
+    {
+      "company": "PE UAinet",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "PE UAinet",
+      "org": "PE UAinet"
+    },
+    {
+      "company": "PALTEL-MNTNER",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "PALTEL Autonomous System",
+      "org": "PALTEL-MNTNER"
+    },
+    {
+      "company": "MNT-LGI",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "Liberty Global Europe Holding B.V.",
+      "org": "MNT-LGI"
+    },
+    {
+      "company": "CV Sampurno",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "MEGADATA-ISP",
+      "org": "CV Sampurno"
+    },
+    {
+      "company": "Cox Communications, LLC",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "Cox Communications, LLC",
+      "org": "Cox Communications, LLC"
+    },
+    {
+      "company": "ITS TELECOMUNICACOES LTDA",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "ITS TELECOMUNICACOES LTDA",
+      "org": "ITS TELECOMUNICACOES LTDA"
+    },
+    {
+      "company": "RIX INTERNET LTDA",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "RIX INTERNET LTDA",
+      "org": "RIX INTERNET LTDA"
+    },
+    {
+      "company": "SMART-ENCRYPTED-1",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "Orange Romania S.A.",
+      "org": "SMART-ENCRYPTED-1"
+    },
+    {
+      "company": "MNT-IPKO-NOC",
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-11",
+      "isp": "IPKO Telecommunications LLC",
+      "org": "MNT-IPKO-NOC"
     }
   ]
 }

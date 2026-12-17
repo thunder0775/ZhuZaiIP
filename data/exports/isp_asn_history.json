@@ -1,9 +1,9 @@
 {
   "asns": {
     "AS263995": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-16",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "LINK BRASIL LTDA",
       "org": "ECONECT TELECOM LTDA"
     },
@@ -15,16 +15,16 @@
       "org": "ACESSOLINE TELECOMUNICACOES LTDA"
     },
     "AS22884": {
-      "count": 20,
-      "isp_count": 20,
+      "count": 25,
+      "isp_count": 25,
       "last_seen": "2026-12-17",
       "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
       "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
     },
     "AS262868": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-12",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "Itnet ltda",
       "org": "Itnet ltda"
     },
@@ -141,8 +141,8 @@
       "org": "Hong Kong Broadband Network Limited"
     },
     "AS22773": {
-      "count": 11,
-      "isp_count": 11,
+      "count": 12,
+      "isp_count": 12,
       "last_seen": "2026-12-17",
       "isp": "Cox Communications, LLC",
       "org": "Cox Communications"
@@ -155,16 +155,16 @@
       "org": "POL-PPPOE-NET-UNL"
     },
     "AS38011": {
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-09",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-17",
       "isp": "GramBangla Systems Limites, Internet and Data Communication",
       "org": "GramBangla Systems Limited, Internet Service Provider"
     },
     "AS26599": {
-      "count": 11,
-      "isp_count": 11,
-      "last_seen": "2026-12-15",
+      "count": 12,
+      "isp_count": 12,
+      "last_seen": "2026-12-17",
       "isp": "TELEFÔNICA BRASIL S.A",
       "org": "TELEFÔNICA BRASIL S.A"
     },
@@ -197,9 +197,9 @@
       "org": "Cogent Communications, LLC"
     },
     "AS52468": {
-      "count": 6,
-      "isp_count": 6,
-      "last_seen": "2026-12-15",
+      "count": 8,
+      "isp_count": 8,
+      "last_seen": "2026-12-17",
       "isp": "UFINET PANAMA S.A.",
       "org": "Ufinet Nicaragua, S.A."
     },
@@ -281,11 +281,11 @@
       "org": "Cogent Communications, LLC"
     },
     "AS30844": {
-      "count": 3,
-      "isp_count": 3,
-      "last_seen": "2026-12-10",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-17",
       "isp": "Liquid Telecommunications Ltd",
-      "org": "Liquid Telecommunications Operations Limited"
+      "org": "Liquid Telecommunications Ltd"
     },
     "AS63878": {
       "count": 5,
@@ -295,16 +295,16 @@
       "org": "PT Victory Network Indonesia"
     },
     "AS9050": {
-      "count": 10,
-      "isp_count": 10,
+      "count": 12,
+      "isp_count": 12,
       "last_seen": "2026-12-17",
       "isp": "Orange Romania S.A.",
-      "org": "SMART-ENCRYPTED-1"
+      "org": "MNT-ARTELECOM-LIR"
     },
     "AS38235": {
-      "count": 6,
-      "isp_count": 6,
-      "last_seen": "2026-12-15",
+      "count": 7,
+      "isp_count": 7,
+      "last_seen": "2026-12-17",
       "isp": "ANGKOR DATA COMMUNICATION",
       "org": "MekongNet Hong Kong Reach and Availability"
     },
@@ -316,22 +316,22 @@
       "org": "UCN CABLE NETWORK PVT. LTD."
     },
     "AS55836": {
-      "count": 75,
-      "isp_count": 75,
+      "count": 84,
+      "isp_count": 84,
       "last_seen": "2026-12-17",
       "isp": "Reliance Jio Infocomm Limited",
       "org": "Reliance Jio Infocomm Limited"
     },
     "AS18403": {
-      "count": 6,
-      "isp_count": 6,
+      "count": 10,
+      "isp_count": 10,
       "last_seen": "2026-12-17",
       "isp": "FPT Telecom Company",
-      "org": "IP range for xDSL, IPTV, Fixed Phone service at HCMC"
+      "org": "Vung dia chi IP cap cho dich vu IPTV tai Ha Noi"
     },
     "AS263035": {
-      "count": 7,
-      "isp_count": 7,
+      "count": 8,
+      "isp_count": 8,
       "last_seen": "2026-12-17",
       "isp": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
       "org": "PORTAL QUEOPS TELECOMUNICACOES LTDA"
@@ -344,23 +344,23 @@
       "org": "BLIX TELECOMUNICAÇOES LTDA"
     },
     "AS13036": {
-      "count": 5,
-      "isp_count": 5,
+      "count": 6,
+      "isp_count": 6,
       "last_seen": "2026-12-17",
       "isp": "T-Mobile Czech Republic a.s.",
       "org": "CZ-JANKOCOUREK"
     },
     "AS8708": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-16",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "RCS & RDS",
       "org": "RO-RCS-RDS"
     },
     "AS11427": {
-      "count": 3,
-      "isp_count": 3,
-      "last_seen": "2026-12-16",
+      "count": 4,
+      "isp_count": 4,
+      "last_seen": "2026-12-17",
       "isp": "Charter Communications Inc",
       "org": "Charter Communications LLC"
     },
@@ -372,8 +372,8 @@
       "org": "EMPREENDIMENTOS HOTELEIROS DO PORTO LTDA."
     },
     "AS262734": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-17",
       "isp": "TUX NET SERVIÇOS DE INFORMÁTICA LTDA",
       "org": "TUX NET SERVIÇOS DE INFORMÁTICA LTDA"
@@ -386,8 +386,8 @@
       "org": "ITSpace"
     },
     "AS45557": {
-      "count": 7,
-      "isp_count": 7,
+      "count": 8,
+      "isp_count": 8,
       "last_seen": "2026-12-17",
       "isp": "Vietnam Technology and Telecommunication JSC",
       "org": "Vietnam Technology and Telecommunication JSC"
@@ -414,9 +414,9 @@
       "org": "Giga for Telecommunication and Technology Limited"
     },
     "AS262996": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-16",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "MEGAMINAS TELECOMUNICACOES LTDA",
       "org": "MEGAMINAS TELECOMUNICACOES LTDA"
     },
@@ -428,9 +428,9 @@
       "org": "Charter Communications LLC"
     },
     "AS215145": {
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-16",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-17",
       "isp": "OSAWI TELEKOMUNIKASYON TEKNOLOJI BILISIM HIZMETLERI VE TICARET LTD.STI",
       "org": "OSAWI TELEKOMUNIKASYON TEKNOLOJI BILISIM HIZMETLERI VE TICARET LTD.STI"
     },
@@ -484,8 +484,8 @@
       "org": "LINQ TELECOMUNICACOES"
     },
     "AS36926": {
-      "count": 23,
-      "isp_count": 23,
+      "count": 27,
+      "isp_count": 27,
       "last_seen": "2026-12-17",
       "isp": "Airtel Networks Kenya Limited",
       "org": "Airtel Networks Kenya Limited"
@@ -547,22 +547,22 @@
       "org": "MT-BROADBAND-DYNAMIC-DSL"
     },
     "AS4134": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-10",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "CHINANET BACKBONE",
-      "org": "CHINANET Liaoning province network"
+      "org": "CHINANET GUANGXI PROVINCE NETWORK"
     },
     "AS14593": {
-      "count": 11,
-      "isp_count": 11,
-      "last_seen": "2026-12-16",
+      "count": 12,
+      "isp_count": 12,
+      "last_seen": "2026-12-17",
       "isp": "Space Exploration Technologies Corporation",
       "org": "SpaceX Services, Inc."
     },
     "AS209825": {
-      "count": 5,
-      "isp_count": 5,
+      "count": 6,
+      "isp_count": 6,
       "last_seen": "2026-12-17",
       "isp": "IBNET ISP AS",
       "org": "mnt-ua-ibnet-1"
@@ -610,15 +610,15 @@
       "org": "PT Fiber Data Nusantara"
     },
     "AS328061": {
-      "count": 6,
-      "isp_count": 6,
+      "count": 7,
+      "isp_count": 7,
       "last_seen": "2026-12-17",
       "isp": "TELECOM COMORES S.A (TELCO S.A)",
       "org": "TELECOM COMORES S.A (TELCO S.A)"
     },
     "AS50482": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-17",
       "isp": "JSC Kazakhtelecom",
       "org": "KOBACKBONE"
@@ -631,22 +631,22 @@
       "org": "TURBO NETWORK SERV DE COMUN E MULTIMIDIA"
     },
     "AS13489": {
-      "count": 10,
-      "isp_count": 10,
+      "count": 11,
+      "isp_count": 11,
       "last_seen": "2026-12-17",
-      "isp": "Colombia Móvil",
+      "isp": "UNE EPM TELECOMUNICACIONES S.A.",
       "org": "Colombia Móvil"
     },
     "AS50648": {
-      "count": 8,
-      "isp_count": 8,
+      "count": 9,
+      "isp_count": 9,
       "last_seen": "2026-12-17",
       "isp": "PE UAinet",
       "org": "PE UAinet"
     },
     "AS12975": {
-      "count": 7,
-      "isp_count": 7,
+      "count": 9,
+      "isp_count": 9,
       "last_seen": "2026-12-17",
       "isp": "PALTEL Autonomous System",
       "org": "PALTEL-MNTNER"
@@ -659,8 +659,8 @@
       "org": "MNT-LGI"
     },
     "AS136873": {
-      "count": 4,
-      "isp_count": 4,
+      "count": 5,
+      "isp_count": 5,
       "last_seen": "2026-12-17",
       "isp": "MEGADATA-ISP",
       "org": "CV Sampurno"
@@ -680,23 +680,23 @@
       "org": "RIX INTERNET LTDA"
     },
     "AS18881": {
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-17",
+      "isp": "TELEFÔNICA BRASIL S.A",
+      "org": "TELEFÔNICA BRASIL S.A"
+    },
+    "AS21246": {
       "count": 4,
       "isp_count": 4,
       "last_seen": "2026-12-17",
-      "isp": "Polícia Militar de Minas Gerais",
-      "org": "OFTALMED Nucleo de Diagnostico e microcirugia"
-    },
-    "AS21246": {
-      "count": 3,
-      "isp_count": 3,
-      "last_seen": "2026-12-16",
       "isp": "IPKO Telecommunications LLC",
       "org": "MNT-IPKO-NOC"
     },
     "AS270065": {
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-15",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-17",
       "isp": "CHILE TV CABLE S.A.",
       "org": "CHILE TV CABLE S.A."
     },
@@ -722,9 +722,9 @@
       "org": "KTU-MANAS"
     },
     "AS41967": {
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-15",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-17",
       "isp": "Sumski Telecom Systems Ltd",
       "org": "Sumski Telecom Systems Ltd"
     },
@@ -736,16 +736,16 @@
       "org": "KPV28-RIPE"
     },
     "AS6821": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 4,
+      "isp_count": 4,
       "last_seen": "2026-12-17",
       "isp": "Makedonski Telekom AD-Skopje",
       "org": "MTnet1"
     },
     "AS50581": {
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-14",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-17",
       "isp": "Ukrainian Telecommunication Group LLC",
       "org": "Ukrainian Telecommunication Group LLC"
     },
@@ -757,11 +757,11 @@
       "org": "Cogent Communications, LLC"
     },
     "AS23969": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-16",
+      "count": 7,
+      "isp_count": 7,
+      "last_seen": "2026-12-17",
       "isp": "TOT Public Company Limited",
-      "org": "Dynamic IP Address for residential Broadband Customers"
+      "org": "TOT Public Company Limited"
     },
     "AS21334": {
       "count": 6,
@@ -785,9 +785,9 @@
       "org": "SKYNET BROADBAND SERVICES"
     },
     "AS18809": {
-      "count": 3,
-      "isp_count": 3,
-      "last_seen": "2026-12-16",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "Cable Onda",
       "org": "Cable Onda"
     },
@@ -855,22 +855,22 @@
       "org": "Zimbabwe Online"
     },
     "AS61670": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-15",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "New Net Informatica e Telecomunicações",
       "org": "New Net Informatica e Telecomunicações"
     },
     "AS135345": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-15",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "NewMountainView Satellite Corporation",
       "org": "Terraserv Technologies Inc."
     },
     "AS20845": {
-      "count": 3,
-      "isp_count": 3,
+      "count": 5,
+      "isp_count": 5,
       "last_seen": "2026-12-17",
       "isp": "2Connect Telecommunications Infrastructure & Network Services Ltd.",
       "org": "DIGI-1"
@@ -890,8 +890,8 @@
       "org": "DATACOM-NOC"
     },
     "AS16223": {
-      "count": 5,
-      "isp_count": 5,
+      "count": 6,
+      "isp_count": 6,
       "last_seen": "2026-12-17",
       "isp": "MAXNET TELECOM, LTD",
       "org": "UA-TE-COLUMBUS-PE"
@@ -904,23 +904,23 @@
       "org": "Chunghwa Telecom Data Communication Business Group"
     },
     "AS38031": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-16",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "OptiMax Communication Ltd.",
       "org": "Md. Emdadul Hoque"
     },
     "AS17501": {
-      "count": 3,
-      "isp_count": 3,
+      "count": 4,
+      "isp_count": 4,
       "last_seen": "2026-12-17",
       "isp": "WorldLink Communications Pvt Ltd",
-      "org": "Static FTTH subnet at Janakpur"
+      "org": "WorldLink Communications"
     },
     "AS13188": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-16",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "CONTENT DELIVERY NETWORK LTD",
       "org": "SALTOVKAMNT"
     },
@@ -946,8 +946,8 @@
       "org": "CHINANET Chongqing Province Network"
     },
     "AS45903": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-17",
       "isp": "CMC Telecom Infrastructure Company",
       "org": "CMC Telecom Infrastructure Company"
@@ -988,9 +988,9 @@
       "org": "Soft-X"
     },
     "AS20485": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-16",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "Joint Stock Company TransTeleCom",
       "org": "DIALOG-NET"
     },
@@ -1021,13 +1021,90 @@
       "last_seen": "2026-12-17",
       "isp": "Jaroslaw Wszol PHU Jaranet",
       "org": "PL-JARANET"
+    },
+    "AS63969": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Race Online Limited",
+      "org": "RACEONLINE-DHAKA-BD"
+    },
+    "AS7470": {
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
+      "isp": "TRUE INTERNET Co.,Ltd.",
+      "org": "True Internet Co., Ltd."
+    },
+    "AS47169": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Pro-M Zrt.",
+      "org": "MNT-ALTIDEA"
+    },
+    "AS36866": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Jamii Telecommunications Limited",
+      "org": "Jamii Telecommunications Limited"
+    },
+    "AS7303": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Telecom Argentina S.A.",
+      "org": "Telecom Argentina S.A."
+    },
+    "AS24631": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Tose'h Fanavari Ertebabat Pasargad Arian Co. PJS",
+      "org": "Tose'h Fanavari Ertebabat Pasargad Arian Co. PJS"
+    },
+    "AS25386": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Inter-Telecom LLC",
+      "org": "INTERTELECOM-MTNR"
+    },
+    "AS48161": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "NEXTGEN COMMUNICATIONS SRL",
+      "org": "SC-NEXTGEN-COMMUNICATIONS-SRL"
+    },
+    "AS6866": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Cyprus Telecommunications Authority",
+      "org": "CYTANET-NOC"
+    },
+    "AS53005": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "REDE CONNECT TELECOMUNICACOES LTDA",
+      "org": "REDE CONNECT TELECOMUNICACOES LTDA"
+    },
+    "AS12668": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "LLC \"KomTehCentr\"",
+      "org": "MIRALOGIC-NET"
     }
   },
   "companies": {
     "ECONECT TELECOM LTDA": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-16",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "LINK BRASIL LTDA",
       "org": "ECONECT TELECOM LTDA"
     },
@@ -1039,16 +1116,16 @@
       "org": "ACESSOLINE TELECOMUNICACOES LTDA"
     },
     "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.": {
-      "count": 20,
-      "isp_count": 20,
+      "count": 25,
+      "isp_count": 25,
       "last_seen": "2026-12-17",
       "isp": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V.",
       "org": "TOTAL PLAY TELECOMUNICACIONES, S.A.P.I. DE C.V."
     },
     "Itnet ltda": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-12",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "Itnet ltda",
       "org": "Itnet ltda"
     },
@@ -1179,16 +1256,16 @@
       "org": "POL-PPPOE-NET-UNL"
     },
     "GramBangla Systems Limited, Internet Service Provider": {
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-09",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-17",
       "isp": "GramBangla Systems Limites, Internet and Data Communication",
       "org": "GramBangla Systems Limited, Internet Service Provider"
     },
     "TELEFÔNICA BRASIL S.A": {
-      "count": 16,
-      "isp_count": 16,
-      "last_seen": "2026-12-15",
+      "count": 18,
+      "isp_count": 18,
+      "last_seen": "2026-12-17",
       "isp": "TELEFÔNICA BRASIL S.A",
       "org": "TELEFÔNICA BRASIL S.A"
     },
@@ -1326,16 +1403,16 @@
       "org": "PT Victory Network Indonesia"
     },
     "MNT-ARTELECOM-LIR": {
-      "count": 6,
-      "isp_count": 6,
+      "count": 8,
+      "isp_count": 8,
       "last_seen": "2026-12-17",
       "isp": "Orange Romania S.A.",
       "org": "MNT-ARTELECOM-LIR"
     },
     "MekongNet Hong Kong Reach and Availability": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-15",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "ANGKOR DATA COMMUNICATION",
       "org": "MekongNet Hong Kong Reach and Availability"
     },
@@ -1347,8 +1424,8 @@
       "org": "UCN CABLE NETWORK PVT. LTD."
     },
     "Reliance Jio Infocomm Limited": {
-      "count": 75,
-      "isp_count": 75,
+      "count": 84,
+      "isp_count": 84,
       "last_seen": "2026-12-17",
       "isp": "Reliance Jio Infocomm Limited",
       "org": "Reliance Jio Infocomm Limited"
@@ -1361,8 +1438,8 @@
       "org": "IP range for xDSL, IPTV, Fixed Phone service at HCMC"
     },
     "PORTAL QUEOPS TELECOMUNICACOES LTDA": {
-      "count": 7,
-      "isp_count": 7,
+      "count": 8,
+      "isp_count": 8,
       "last_seen": "2026-12-17",
       "isp": "PORTAL QUEOPS TELECOMUNICACOES LTDA",
       "org": "PORTAL QUEOPS TELECOMUNICACOES LTDA"
@@ -1389,22 +1466,22 @@
       "org": "RO-RESIDENTIAL"
     },
     "Charter Communications LLC": {
-      "count": 10,
-      "isp_count": 10,
+      "count": 11,
+      "isp_count": 11,
       "last_seen": "2026-12-17",
-      "isp": "Charter Communications LLC",
+      "isp": "Charter Communications Inc",
       "org": "Charter Communications LLC"
     },
     "RO-RCS-RDS": {
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-16",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-17",
       "isp": "RCS & RDS",
       "org": "RO-RCS-RDS"
     },
     "Cox Communications": {
-      "count": 9,
-      "isp_count": 9,
+      "count": 10,
+      "isp_count": 10,
       "last_seen": "2026-12-17",
       "isp": "Cox Communications, LLC",
       "org": "Cox Communications"
@@ -1417,8 +1494,8 @@
       "org": "EMPREENDIMENTOS HOTELEIROS DO PORTO LTDA."
     },
     "TUX NET SERVIÇOS DE INFORMÁTICA LTDA": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-17",
       "isp": "TUX NET SERVIÇOS DE INFORMÁTICA LTDA",
       "org": "TUX NET SERVIÇOS DE INFORMÁTICA LTDA"
@@ -1431,8 +1508,8 @@
       "org": "ITSpace"
     },
     "Vietnam Technology and Telecommunication JSC": {
-      "count": 6,
-      "isp_count": 6,
+      "count": 7,
+      "isp_count": 7,
       "last_seen": "2026-12-17",
       "isp": "Vietnam Technology and Telecommunication JSC",
       "org": "Vietnam Technology and Telecommunication JSC"
@@ -1459,16 +1536,16 @@
       "org": "Giga for Telecommunication and Technology Limited"
     },
     "MEGAMINAS TELECOMUNICACOES LTDA": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-16",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "MEGAMINAS TELECOMUNICACOES LTDA",
       "org": "MEGAMINAS TELECOMUNICACOES LTDA"
     },
     "OSAWI TELEKOMUNIKASYON TEKNOLOJI BILISIM HIZMETLERI VE TICARET LTD.STI": {
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-16",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-17",
       "isp": "OSAWI TELEKOMUNIKASYON TEKNOLOJI BILISIM HIZMETLERI VE TICARET LTD.STI",
       "org": "OSAWI TELEKOMUNIKASYON TEKNOLOJI BILISIM HIZMETLERI VE TICARET LTD.STI"
     },
@@ -1522,8 +1599,8 @@
       "org": "LINQ TELECOMUNICACOES"
     },
     "Airtel Networks Kenya Limited": {
-      "count": 23,
-      "isp_count": 23,
+      "count": 27,
+      "isp_count": 27,
       "last_seen": "2026-12-17",
       "isp": "Airtel Networks Kenya Limited",
       "org": "Airtel Networks Kenya Limited"
@@ -1592,15 +1669,15 @@
       "org": "CHINANET Liaoning province network"
     },
     "SpaceX Services, Inc.": {
-      "count": 8,
-      "isp_count": 8,
-      "last_seen": "2026-12-16",
+      "count": 9,
+      "isp_count": 9,
+      "last_seen": "2026-12-17",
       "isp": "Space Exploration Technologies Corporation",
       "org": "SpaceX Services, Inc."
     },
     "mnt-ua-ibnet-1": {
-      "count": 5,
-      "isp_count": 5,
+      "count": 6,
+      "isp_count": 6,
       "last_seen": "2026-12-17",
       "isp": "IBNET ISP AS",
       "org": "mnt-ua-ibnet-1"
@@ -1648,15 +1725,15 @@
       "org": "PT Fiber Data Nusantara"
     },
     "TELECOM COMORES S.A (TELCO S.A)": {
-      "count": 6,
-      "isp_count": 6,
+      "count": 7,
+      "isp_count": 7,
       "last_seen": "2026-12-17",
       "isp": "TELECOM COMORES S.A (TELCO S.A)",
       "org": "TELECOM COMORES S.A (TELCO S.A)"
     },
     "KOBACKBONE": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-17",
       "isp": "JSC Kazakhtelecom",
       "org": "KOBACKBONE"
@@ -1669,22 +1746,22 @@
       "org": "TURBO NETWORK SERV DE COMUN E MULTIMIDIA"
     },
     "Colombia Móvil": {
-      "count": 10,
-      "isp_count": 10,
+      "count": 11,
+      "isp_count": 11,
       "last_seen": "2026-12-17",
-      "isp": "Colombia Móvil",
+      "isp": "UNE EPM TELECOMUNICACIONES S.A.",
       "org": "Colombia Móvil"
     },
     "PE UAinet": {
-      "count": 8,
-      "isp_count": 8,
+      "count": 9,
+      "isp_count": 9,
       "last_seen": "2026-12-17",
       "isp": "PE UAinet",
       "org": "PE UAinet"
     },
     "PALTEL-MNTNER": {
-      "count": 7,
-      "isp_count": 7,
+      "count": 9,
+      "isp_count": 9,
       "last_seen": "2026-12-17",
       "isp": "PALTEL Autonomous System",
       "org": "PALTEL-MNTNER"
@@ -1697,8 +1774,8 @@
       "org": "MNT-LGI"
     },
     "CV Sampurno": {
-      "count": 4,
-      "isp_count": 4,
+      "count": 5,
+      "isp_count": 5,
       "last_seen": "2026-12-17",
       "isp": "MEGADATA-ISP",
       "org": "CV Sampurno"
@@ -1732,16 +1809,16 @@
       "org": "SMART-ENCRYPTED-1"
     },
     "MNT-IPKO-NOC": {
-      "count": 3,
-      "isp_count": 3,
-      "last_seen": "2026-12-16",
+      "count": 4,
+      "isp_count": 4,
+      "last_seen": "2026-12-17",
       "isp": "IPKO Telecommunications LLC",
       "org": "MNT-IPKO-NOC"
     },
     "CHILE TV CABLE S.A.": {
-      "count": 4,
-      "isp_count": 4,
-      "last_seen": "2026-12-15",
+      "count": 5,
+      "isp_count": 5,
+      "last_seen": "2026-12-17",
       "isp": "CHILE TV CABLE S.A.",
       "org": "CHILE TV CABLE S.A."
     },
@@ -1767,9 +1844,9 @@
       "org": "SR Communication"
     },
     "Ufinet Nicaragua, S.A.": {
-      "count": 5,
-      "isp_count": 5,
-      "last_seen": "2026-12-15",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "UFINET PANAMA S.A.",
       "org": "Ufinet Nicaragua, S.A."
     },
@@ -1788,9 +1865,9 @@
       "org": "Starlink IPv4 Customer Space"
     },
     "Sumski Telecom Systems Ltd": {
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-15",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-17",
       "isp": "Sumski Telecom Systems Ltd",
       "org": "Sumski Telecom Systems Ltd"
     },
@@ -1809,16 +1886,16 @@
       "org": "KPV28-RIPE"
     },
     "MTnet1": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 4,
+      "isp_count": 4,
       "last_seen": "2026-12-17",
       "isp": "Makedonski Telekom AD-Skopje",
       "org": "MTnet1"
     },
     "Ukrainian Telecommunication Group LLC": {
-      "count": 2,
-      "isp_count": 2,
-      "last_seen": "2026-12-14",
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-17",
       "isp": "Ukrainian Telecommunication Group LLC",
       "org": "Ukrainian Telecommunication Group LLC"
     },
@@ -1858,9 +1935,9 @@
       "org": "HKT Limited"
     },
     "Cable Onda": {
-      "count": 3,
-      "isp_count": 3,
-      "last_seen": "2026-12-16",
+      "count": 6,
+      "isp_count": 6,
+      "last_seen": "2026-12-17",
       "isp": "Cable Onda",
       "org": "Cable Onda"
     },
@@ -1935,16 +2012,16 @@
       "org": "Zimbabwe Online"
     },
     "New Net Informatica e Telecomunicações": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-15",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "New Net Informatica e Telecomunicações",
       "org": "New Net Informatica e Telecomunicações"
     },
     "Terraserv Technologies Inc.": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-15",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "NewMountainView Satellite Corporation",
       "org": "Terraserv Technologies Inc."
     },
@@ -1963,16 +2040,16 @@
       "org": "Quang Ngai Representative office of Vietnam Technology and Telecommunication JSC"
     },
     "DIGI-1": {
-      "count": 3,
-      "isp_count": 3,
+      "count": 5,
+      "isp_count": 5,
       "last_seen": "2026-12-17",
       "isp": "2Connect Telecommunications Infrastructure & Network Services Ltd.",
       "org": "DIGI-1"
     },
     "FPT Telecom Company": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-16",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "FPT Telecom Company",
       "org": "FPT Telecom Company"
     },
@@ -1984,8 +2061,8 @@
       "org": "NETVIS TELECOM"
     },
     "CZ-JANKOCOUREK": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-17",
       "isp": "T-Mobile Czech Republic a.s.",
       "org": "CZ-JANKOCOUREK"
@@ -1998,8 +2075,8 @@
       "org": "DATACOM-NOC"
     },
     "UA-TE-COLUMBUS-PE": {
-      "count": 5,
-      "isp_count": 5,
+      "count": 6,
+      "isp_count": 6,
       "last_seen": "2026-12-17",
       "isp": "MAXNET TELECOM, LTD",
       "org": "UA-TE-COLUMBUS-PE"
@@ -2012,9 +2089,9 @@
       "org": "Chunghwa Telecom Data Communication Business Group"
     },
     "Md. Emdadul Hoque": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-16",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "OptiMax Communication Ltd.",
       "org": "Md. Emdadul Hoque"
     },
@@ -2026,9 +2103,9 @@
       "org": "Worldlink Wizoom Premium users pool"
     },
     "SALTOVKAMNT": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-16",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "CONTENT DELIVERY NETWORK LTD",
       "org": "SALTOVKAMNT"
     },
@@ -2054,8 +2131,8 @@
       "org": "CHINANET Chongqing Province Network"
     },
     "CMC Telecom Infrastructure Company": {
-      "count": 2,
-      "isp_count": 2,
+      "count": 3,
+      "isp_count": 3,
       "last_seen": "2026-12-17",
       "isp": "CMC Telecom Infrastructure Company",
       "org": "CMC Telecom Infrastructure Company"
@@ -2103,9 +2180,9 @@
       "org": "Soft-X"
     },
     "DIALOG-NET": {
-      "count": 1,
-      "isp_count": 1,
-      "last_seen": "2026-12-16",
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
       "isp": "Joint Stock Company TransTeleCom",
       "org": "DIALOG-NET"
     },
@@ -2136,7 +2213,126 @@
       "last_seen": "2026-12-17",
       "isp": "Polícia Militar de Minas Gerais",
       "org": "OFTALMED Nucleo de Diagnostico e microcirugia"
+    },
+    "RACEONLINE-DHAKA-BD": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Race Online Limited",
+      "org": "RACEONLINE-DHAKA-BD"
+    },
+    "True Internet Co., Ltd.": {
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
+      "isp": "TRUE INTERNET Co.,Ltd.",
+      "org": "True Internet Co., Ltd."
+    },
+    "MNT-ALTIDEA": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Pro-M Zrt.",
+      "org": "MNT-ALTIDEA"
+    },
+    "Jamii Telecommunications Limited": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Jamii Telecommunications Limited",
+      "org": "Jamii Telecommunications Limited"
+    },
+    "Liquid Telecommunications Ltd": {
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
+      "isp": "Liquid Telecommunications Ltd",
+      "org": "Liquid Telecommunications Ltd"
+    },
+    "Telecom Argentina S.A.": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Telecom Argentina S.A.",
+      "org": "Telecom Argentina S.A."
+    },
+    "CHINANET GUANGXI PROVINCE NETWORK": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "CHINANET BACKBONE",
+      "org": "CHINANET GUANGXI PROVINCE NETWORK"
+    },
+    "Tose'h Fanavari Ertebabat Pasargad Arian Co. PJS": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Tose'h Fanavari Ertebabat Pasargad Arian Co. PJS",
+      "org": "Tose'h Fanavari Ertebabat Pasargad Arian Co. PJS"
+    },
+    "Vung dia chi IP cap cho dich vu IPTV tai Ha Noi": {
+      "count": 3,
+      "isp_count": 3,
+      "last_seen": "2026-12-17",
+      "isp": "FPT Telecom Company",
+      "org": "Vung dia chi IP cap cho dich vu IPTV tai Ha Noi"
+    },
+    "TOT Public Company Limited": {
+      "count": 2,
+      "isp_count": 2,
+      "last_seen": "2026-12-17",
+      "isp": "TOT Public Company Limited",
+      "org": "TOT Public Company Limited"
+    },
+    "WorldLink Communications": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "WorldLink Communications Pvt Ltd",
+      "org": "WorldLink Communications"
+    },
+    "INTERTELECOM-MTNR": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Inter-Telecom LLC",
+      "org": "INTERTELECOM-MTNR"
+    },
+    "UFINET COLOMBIA, S. A.": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "UFINET PANAMA S.A.",
+      "org": "UFINET COLOMBIA, S. A."
+    },
+    "SC-NEXTGEN-COMMUNICATIONS-SRL": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "NEXTGEN COMMUNICATIONS SRL",
+      "org": "SC-NEXTGEN-COMMUNICATIONS-SRL"
+    },
+    "CYTANET-NOC": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "Cyprus Telecommunications Authority",
+      "org": "CYTANET-NOC"
+    },
+    "REDE CONNECT TELECOMUNICACOES LTDA": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "REDE CONNECT TELECOMUNICACOES LTDA",
+      "org": "REDE CONNECT TELECOMUNICACOES LTDA"
+    },
+    "MIRALOGIC-NET": {
+      "count": 1,
+      "isp_count": 1,
+      "last_seen": "2026-12-17",
+      "isp": "LLC \"KomTehCentr\"",
+      "org": "MIRALOGIC-NET"
     }
   },
-  "updated_at": "2026-12-17T00:29:57Z"
+  "updated_at": "2026-12-17T06:16:22Z"
 }
